@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "updatedAt": "2026-12-04T23:54:34.724Z",
+  "updatedAt": "2026-12-05T07:41:50.146Z",
   "source": "기상청 단기·중기예보 · 첨부 예보 기준 · Open-Meteo 기온 보완",
   "updateIntervalMinutes": 60,
   "locations": [
@@ -15,75 +15,75 @@
       "midLandRegId": "11H10000",
       "provider": "기상청 단기예보",
       "current": {
-        "temperature": 8.6,
-        "humidity": 64,
-        "windSpeed": 2.2,
-        "rainLastHour": 0,
-        "condition": "흐림"
+        "temperature": 8.1,
+        "humidity": 94,
+        "windSpeed": 0.7,
+        "rainLastHour": 5.1,
+        "condition": "비"
       },
       "hourly": [
-        {
-          "at": "2026-12-05T09:00:00+09:00",
-          "temperature": 7,
-          "humidity": 55,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-05T10:00:00+09:00",
-          "temperature": 10,
-          "humidity": 50,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-05T11:00:00+09:00",
-          "temperature": 12,
-          "humidity": 50,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-05T12:00:00+09:00",
-          "temperature": 12,
-          "humidity": 55,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-05T13:00:00+09:00",
-          "temperature": 12,
-          "humidity": 80,
-          "precipitationProbability": 60,
-          "precipitation": "1mm 미만",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T14:00:00+09:00",
-          "temperature": 12,
-          "humidity": 85,
-          "precipitationProbability": 60,
-          "precipitation": "1mm 미만",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T15:00:00+09:00",
-          "temperature": 12,
-          "humidity": 85,
-          "precipitationProbability": 60,
-          "precipitation": "1mm 미만",
-          "condition": "비"
-        },
         {
           "at": "2026-12-05T16:00:00+09:00",
           "temperature": 11,
           "humidity": 85,
           "precipitationProbability": 60,
           "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T17:00:00+09:00",
+          "temperature": 11,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T18:00:00+09:00",
+          "temperature": 11,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T19:00:00+09:00",
+          "temperature": 12,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T20:00:00+09:00",
+          "temperature": 12,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T21:00:00+09:00",
+          "temperature": 13,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T22:00:00+09:00",
+          "temperature": 13,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T23:00:00+09:00",
+          "temperature": 13,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1.0mm",
           "condition": "비"
         }
       ],
@@ -138,10 +138,10 @@
         },
         {
           "date": "2026-12-05",
-          "min": 7,
+          "min": 11,
           "max": 13,
           "precipitationProbability": 60,
-          "condition": "흐림"
+          "condition": "비"
         },
         {
           "date": "2026-12-06",
@@ -166,45 +166,45 @@
         },
         {
           "date": "2026-12-09",
-          "min": 8.7,
-          "max": 11.2,
+          "min": 8.2,
+          "max": 11,
           "precipitationProbability": 100,
           "condition": "비"
         },
         {
           "date": "2026-12-10",
           "min": 8,
-          "max": 10.5,
-          "precipitationProbability": 96,
+          "max": 10.3,
+          "precipitationProbability": 92,
           "condition": "비"
         },
         {
           "date": "2026-12-11",
-          "min": 4.6,
-          "max": 11.5,
-          "precipitationProbability": 22,
-          "condition": "흐림"
+          "min": 4.9,
+          "max": 13,
+          "precipitationProbability": 18,
+          "condition": "비"
         },
         {
           "date": "2026-12-12",
-          "min": 3.6,
-          "max": 14.2,
+          "min": 4.3,
+          "max": 13.8,
           "precipitationProbability": 30,
           "condition": "흐림"
         },
         {
           "date": "2026-12-13",
-          "min": 3,
-          "max": 10,
+          "min": 2.3,
+          "max": 12.6,
           "precipitationProbability": 11,
-          "condition": "비"
+          "condition": "흐림"
         },
         {
           "date": "2026-12-14",
-          "min": 0.8,
-          "max": 10.1,
+          "min": -5.2,
+          "max": 8.8,
           "precipitationProbability": 24,
-          "condition": "비"
+          "condition": "흐림"
         }
       ],
       "dailySupplement": "첨부 예보 기준 · Open-Meteo 기온"
@@ -220,75 +220,75 @@
       "midLandRegId": "11C20000",
       "provider": "기상청 단기예보",
       "current": {
-        "temperature": 5.4,
-        "humidity": 90,
-        "windSpeed": 0.7,
-        "rainLastHour": 0,
-        "condition": "흐림"
+        "temperature": 8.2,
+        "humidity": 92,
+        "windSpeed": 1.1,
+        "rainLastHour": 11,
+        "condition": "비"
       },
       "hourly": [
-        {
-          "at": "2026-12-05T09:00:00+09:00",
-          "temperature": 7,
-          "humidity": 65,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-05T10:00:00+09:00",
-          "temperature": 8,
-          "humidity": 65,
-          "precipitationProbability": 60,
-          "precipitation": "1mm 미만",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T11:00:00+09:00",
-          "temperature": 8,
-          "humidity": 85,
-          "precipitationProbability": 60,
-          "precipitation": "1mm 미만",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T12:00:00+09:00",
-          "temperature": 9,
-          "humidity": 90,
-          "precipitationProbability": 60,
-          "precipitation": "1mm 미만",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T13:00:00+09:00",
-          "temperature": 9,
-          "humidity": 95,
-          "precipitationProbability": 60,
-          "precipitation": "2.0mm",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T14:00:00+09:00",
-          "temperature": 10,
-          "humidity": 95,
-          "precipitationProbability": 60,
-          "precipitation": "3.0mm",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T15:00:00+09:00",
-          "temperature": 11,
-          "humidity": 95,
-          "precipitationProbability": 60,
-          "precipitation": "2.0mm",
-          "condition": "비"
-        },
         {
           "at": "2026-12-05T16:00:00+09:00",
           "temperature": 11,
           "humidity": 90,
           "precipitationProbability": 60,
           "precipitation": "3.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T17:00:00+09:00",
+          "temperature": 12,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "3.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T18:00:00+09:00",
+          "temperature": 12,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "3.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T19:00:00+09:00",
+          "temperature": 13,
+          "humidity": 95,
+          "precipitationProbability": 60,
+          "precipitation": "3.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T20:00:00+09:00",
+          "temperature": 13,
+          "humidity": 95,
+          "precipitationProbability": 70,
+          "precipitation": "7.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T21:00:00+09:00",
+          "temperature": 13,
+          "humidity": 95,
+          "precipitationProbability": 80,
+          "precipitation": "9.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T22:00:00+09:00",
+          "temperature": 13,
+          "humidity": 95,
+          "precipitationProbability": 90,
+          "precipitation": "12.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T23:00:00+09:00",
+          "temperature": 13,
+          "humidity": 95,
+          "precipitationProbability": 70,
+          "precipitation": "7.0mm",
           "condition": "비"
         }
       ],
@@ -343,7 +343,7 @@
         },
         {
           "date": "2026-12-05",
-          "min": 7,
+          "min": 11,
           "max": 13,
           "precipitationProbability": 90,
           "condition": "비"
@@ -371,43 +371,43 @@
         },
         {
           "date": "2026-12-09",
-          "min": 5.9,
-          "max": 10.6,
-          "precipitationProbability": 100,
+          "min": 4.6,
+          "max": 9.7,
+          "precipitationProbability": 98,
           "condition": "비"
         },
         {
           "date": "2026-12-10",
-          "min": 5.1,
-          "max": 9.6,
-          "precipitationProbability": 88,
+          "min": 4.4,
+          "max": 9,
+          "precipitationProbability": 84,
           "condition": "비"
         },
         {
           "date": "2026-12-11",
-          "min": 2.5,
-          "max": 9.9,
-          "precipitationProbability": 14,
-          "condition": "흐림"
+          "min": 2.7,
+          "max": 10.7,
+          "precipitationProbability": 12,
+          "condition": "비"
         },
         {
           "date": "2026-12-12",
-          "min": 0.8,
-          "max": 9,
+          "min": 0.6,
+          "max": 9.5,
           "precipitationProbability": 8,
           "condition": "흐림"
         },
         {
           "date": "2026-12-13",
-          "min": -1.3,
-          "max": 5.8,
+          "min": -0.8,
+          "max": 7,
           "precipitationProbability": 4,
           "condition": "흐림"
         },
         {
           "date": "2026-12-14",
-          "min": -4,
-          "max": 5.1,
+          "min": -4.5,
+          "max": 3.9,
           "precipitationProbability": 10,
           "condition": "흐림"
         }
@@ -425,73 +425,73 @@
       "midLandRegId": "11F20000",
       "provider": "기상청 단기예보",
       "current": {
-        "temperature": 9.2,
-        "humidity": 73,
-        "windSpeed": 0.6,
-        "rainLastHour": 0,
-        "condition": "흐림"
+        "temperature": 15.3,
+        "humidity": 90,
+        "windSpeed": 1.7,
+        "rainLastHour": 0.5,
+        "condition": "비"
       },
       "hourly": [
-        {
-          "at": "2026-12-05T09:00:00+09:00",
-          "temperature": 9,
-          "humidity": 70,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-05T10:00:00+09:00",
-          "temperature": 10,
-          "humidity": 75,
-          "precipitationProbability": 60,
-          "precipitation": "1mm 미만",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T11:00:00+09:00",
-          "temperature": 10,
-          "humidity": 85,
-          "precipitationProbability": 60,
-          "precipitation": "1mm 미만",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T12:00:00+09:00",
-          "temperature": 11,
-          "humidity": 85,
-          "precipitationProbability": 60,
-          "precipitation": "1.0mm",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T13:00:00+09:00",
-          "temperature": 13,
-          "humidity": 85,
-          "precipitationProbability": 60,
-          "precipitation": "2.0mm",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T14:00:00+09:00",
-          "temperature": 14,
-          "humidity": 85,
-          "precipitationProbability": 60,
-          "precipitation": "2.0mm",
-          "condition": "비"
-        },
-        {
-          "at": "2026-12-05T15:00:00+09:00",
-          "temperature": 16,
-          "humidity": 90,
-          "precipitationProbability": 60,
-          "precipitation": "2.0mm",
-          "condition": "비"
-        },
         {
           "at": "2026-12-05T16:00:00+09:00",
           "temperature": 16,
           "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T17:00:00+09:00",
+          "temperature": 17,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T18:00:00+09:00",
+          "temperature": 18,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T19:00:00+09:00",
+          "temperature": 18,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T20:00:00+09:00",
+          "temperature": 18,
+          "humidity": 90,
+          "precipitationProbability": 60,
+          "precipitation": "1mm 미만",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T21:00:00+09:00",
+          "temperature": 18,
+          "humidity": 95,
+          "precipitationProbability": 60,
+          "precipitation": "2.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T22:00:00+09:00",
+          "temperature": 18,
+          "humidity": 95,
+          "precipitationProbability": 70,
+          "precipitation": "5.0mm",
+          "condition": "비"
+        },
+        {
+          "at": "2026-12-05T23:00:00+09:00",
+          "temperature": 18,
+          "humidity": 95,
           "precipitationProbability": 60,
           "precipitation": "1mm 미만",
           "condition": "비"
@@ -566,7 +566,7 @@
         },
         {
           "date": "2026-12-05",
-          "min": 9,
+          "min": 16,
           "max": 18,
           "precipitationProbability": 70,
           "condition": "비"
@@ -594,24 +594,24 @@
         },
         {
           "date": "2026-12-09",
-          "min": 10.3,
-          "max": 11.4,
-          "precipitationProbability": 100,
+          "min": 9.1,
+          "max": 12.4,
+          "precipitationProbability": 94,
           "condition": "비"
         },
         {
           "date": "2026-12-10",
-          "min": 6.9,
-          "max": 12.5,
-          "precipitationProbability": 80,
+          "min": 8.2,
+          "max": 10.1,
+          "precipitationProbability": 73,
           "condition": "비"
         },
         {
           "date": "2026-12-11",
-          "min": 4,
-          "max": 10.5,
-          "precipitationProbability": 13,
-          "condition": "흐림"
+          "min": 4.6,
+          "max": 10.8,
+          "precipitationProbability": 17,
+          "condition": "비"
         }
       ],
       "dailySupplement": "첨부 예보 기준 · Open-Meteo 기온"
