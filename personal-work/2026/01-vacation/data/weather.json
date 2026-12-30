@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "updatedAt": "2026-12-29T23:34:31.116Z",
+  "updatedAt": "2026-12-30T06:19:01.587Z",
   "source": "기상청 단기·중기예보 · 첨부 예보 기준 · Open-Meteo 기온 보완",
   "updateIntervalMinutes": 60,
   "locations": [
@@ -15,61 +15,13 @@
       "midLandRegId": "11H10000",
       "provider": "기상청 단기예보",
       "current": {
-        "temperature": -5.1,
-        "humidity": 81,
-        "windSpeed": 2.4,
+        "temperature": 9.3,
+        "humidity": 24,
+        "windSpeed": 2,
         "rainLastHour": 0,
-        "condition": "구름 많음"
+        "condition": "흐림"
       },
       "hourly": [
-        {
-          "at": "2026-12-30T09:00:00+09:00",
-          "temperature": -1,
-          "humidity": 60,
-          "precipitationProbability": 20,
-          "precipitation": "강수없음",
-          "condition": "구름 많음"
-        },
-        {
-          "at": "2026-12-30T10:00:00+09:00",
-          "temperature": 1,
-          "humidity": 55,
-          "precipitationProbability": 20,
-          "precipitation": "강수없음",
-          "condition": "구름 많음"
-        },
-        {
-          "at": "2026-12-30T11:00:00+09:00",
-          "temperature": 4,
-          "humidity": 45,
-          "precipitationProbability": 0,
-          "precipitation": "강수없음",
-          "condition": "맑음"
-        },
-        {
-          "at": "2026-12-30T12:00:00+09:00",
-          "temperature": 6,
-          "humidity": 40,
-          "precipitationProbability": 0,
-          "precipitation": "강수없음",
-          "condition": "맑음"
-        },
-        {
-          "at": "2026-12-30T13:00:00+09:00",
-          "temperature": 7,
-          "humidity": 35,
-          "precipitationProbability": 20,
-          "precipitation": "강수없음",
-          "condition": "구름 많음"
-        },
-        {
-          "at": "2026-12-30T14:00:00+09:00",
-          "temperature": 8,
-          "humidity": 35,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
         {
           "at": "2026-12-30T15:00:00+09:00",
           "temperature": 8,
@@ -85,6 +37,54 @@
           "precipitationProbability": 30,
           "precipitation": "강수없음",
           "condition": "흐림"
+        },
+        {
+          "at": "2026-12-30T17:00:00+09:00",
+          "temperature": 5,
+          "humidity": 55,
+          "precipitationProbability": 30,
+          "precipitation": "강수없음",
+          "condition": "흐림"
+        },
+        {
+          "at": "2026-12-30T18:00:00+09:00",
+          "temperature": 3,
+          "humidity": 60,
+          "precipitationProbability": 30,
+          "precipitation": "강수없음",
+          "condition": "흐림"
+        },
+        {
+          "at": "2026-12-30T19:00:00+09:00",
+          "temperature": 2,
+          "humidity": 60,
+          "precipitationProbability": 20,
+          "precipitation": "강수없음",
+          "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T20:00:00+09:00",
+          "temperature": 1,
+          "humidity": 60,
+          "precipitationProbability": 20,
+          "precipitation": "강수없음",
+          "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T21:00:00+09:00",
+          "temperature": 0,
+          "humidity": 60,
+          "precipitationProbability": 0,
+          "precipitation": "강수없음",
+          "condition": "맑음"
+        },
+        {
+          "at": "2026-12-30T22:00:00+09:00",
+          "temperature": 0,
+          "humidity": 60,
+          "precipitationProbability": 0,
+          "precipitation": "강수없음",
+          "condition": "맑음"
         }
       ],
       "daily": [
@@ -138,10 +138,10 @@
         },
         {
           "date": "2026-12-30",
-          "min": -1,
+          "min": 0,
           "max": 8,
           "precipitationProbability": 30,
-          "condition": "맑음"
+          "condition": "구름 많음"
         },
         {
           "date": "2026-12-31",
@@ -167,15 +167,15 @@
         {
           "date": "2027-01-03",
           "min": -8.1,
-          "max": 0.5,
+          "max": 0.3,
           "precipitationProbability": 0,
           "condition": "맑음"
         },
         {
           "date": "2027-01-04",
-          "min": -3.5,
-          "max": 4.3,
-          "precipitationProbability": 0,
+          "min": -3.7,
+          "max": 5.5,
+          "precipitationProbability": 2,
           "condition": "구름 조금"
         },
         {
@@ -220,61 +220,13 @@
       "midLandRegId": "11C20000",
       "provider": "기상청 단기예보",
       "current": {
-        "temperature": -5,
-        "humidity": 89,
-        "windSpeed": 0.3,
+        "temperature": 6.5,
+        "humidity": 55,
+        "windSpeed": 2.1,
         "rainLastHour": 0,
-        "condition": "맑음"
+        "condition": "구름 많음"
       },
       "hourly": [
-        {
-          "at": "2026-12-30T09:00:00+09:00",
-          "temperature": -3,
-          "humidity": 85,
-          "precipitationProbability": 0,
-          "precipitation": "강수없음",
-          "condition": "맑음"
-        },
-        {
-          "at": "2026-12-30T10:00:00+09:00",
-          "temperature": 0,
-          "humidity": 75,
-          "precipitationProbability": 20,
-          "precipitation": "강수없음",
-          "condition": "구름 많음"
-        },
-        {
-          "at": "2026-12-30T11:00:00+09:00",
-          "temperature": 2,
-          "humidity": 65,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-30T12:00:00+09:00",
-          "temperature": 3,
-          "humidity": 60,
-          "precipitationProbability": 20,
-          "precipitation": "강수없음",
-          "condition": "구름 많음"
-        },
-        {
-          "at": "2026-12-30T13:00:00+09:00",
-          "temperature": 5,
-          "humidity": 55,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-30T14:00:00+09:00",
-          "temperature": 5,
-          "humidity": 55,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
         {
           "at": "2026-12-30T15:00:00+09:00",
           "temperature": 6,
@@ -287,6 +239,54 @@
           "at": "2026-12-30T16:00:00+09:00",
           "temperature": 5,
           "humidity": 65,
+          "precipitationProbability": 20,
+          "precipitation": "강수없음",
+          "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T17:00:00+09:00",
+          "temperature": 3,
+          "humidity": 70,
+          "precipitationProbability": 30,
+          "precipitation": "강수없음",
+          "condition": "흐림"
+        },
+        {
+          "at": "2026-12-30T18:00:00+09:00",
+          "temperature": 1,
+          "humidity": 75,
+          "precipitationProbability": 20,
+          "precipitation": "강수없음",
+          "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T19:00:00+09:00",
+          "temperature": 1,
+          "humidity": 75,
+          "precipitationProbability": 20,
+          "precipitation": "강수없음",
+          "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T20:00:00+09:00",
+          "temperature": 0,
+          "humidity": 75,
+          "precipitationProbability": 0,
+          "precipitation": "강수없음",
+          "condition": "맑음"
+        },
+        {
+          "at": "2026-12-30T21:00:00+09:00",
+          "temperature": 0,
+          "humidity": 80,
+          "precipitationProbability": 20,
+          "precipitation": "강수없음",
+          "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T22:00:00+09:00",
+          "temperature": -1,
+          "humidity": 80,
           "precipitationProbability": 20,
           "precipitation": "강수없음",
           "condition": "구름 많음"
@@ -343,7 +343,7 @@
         },
         {
           "date": "2026-12-30",
-          "min": -3,
+          "min": -1,
           "max": 6,
           "precipitationProbability": 30,
           "condition": "구름 많음"
@@ -371,16 +371,16 @@
         },
         {
           "date": "2027-01-03",
-          "min": -9.2,
-          "max": 0.1,
-          "precipitationProbability": 15,
-          "condition": "비"
+          "min": -10.5,
+          "max": -0.6,
+          "precipitationProbability": 11,
+          "condition": "흐림"
         },
         {
           "date": "2027-01-04",
-          "min": -3.9,
-          "max": 2,
-          "precipitationProbability": 18,
+          "min": -5.9,
+          "max": 1.4,
+          "precipitationProbability": 14,
           "condition": "눈"
         },
         {
@@ -425,61 +425,13 @@
       "midLandRegId": "11F20000",
       "provider": "기상청 단기예보",
       "current": {
-        "temperature": -5.2,
-        "humidity": 92,
-        "windSpeed": 0.1,
+        "temperature": 6,
+        "humidity": 47,
+        "windSpeed": 1.1,
         "rainLastHour": 0,
-        "condition": "흐림"
+        "condition": "구름 많음"
       },
       "hourly": [
-        {
-          "at": "2026-12-30T09:00:00+09:00",
-          "temperature": -1,
-          "humidity": 70,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-30T10:00:00+09:00",
-          "temperature": 1,
-          "humidity": 55,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-30T11:00:00+09:00",
-          "temperature": 3,
-          "humidity": 50,
-          "precipitationProbability": 20,
-          "precipitation": "강수없음",
-          "condition": "구름 많음"
-        },
-        {
-          "at": "2026-12-30T12:00:00+09:00",
-          "temperature": 5,
-          "humidity": 45,
-          "precipitationProbability": 20,
-          "precipitation": "강수없음",
-          "condition": "구름 많음"
-        },
-        {
-          "at": "2026-12-30T13:00:00+09:00",
-          "temperature": 6,
-          "humidity": 45,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
-        {
-          "at": "2026-12-30T14:00:00+09:00",
-          "temperature": 7,
-          "humidity": 45,
-          "precipitationProbability": 30,
-          "precipitation": "강수없음",
-          "condition": "흐림"
-        },
         {
           "at": "2026-12-30T15:00:00+09:00",
           "temperature": 7,
@@ -495,6 +447,54 @@
           "precipitationProbability": 20,
           "precipitation": "강수없음",
           "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T17:00:00+09:00",
+          "temperature": 5,
+          "humidity": 65,
+          "precipitationProbability": 0,
+          "precipitation": "강수없음",
+          "condition": "맑음"
+        },
+        {
+          "at": "2026-12-30T18:00:00+09:00",
+          "temperature": 3,
+          "humidity": 70,
+          "precipitationProbability": 20,
+          "precipitation": "강수없음",
+          "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T19:00:00+09:00",
+          "temperature": 2,
+          "humidity": 75,
+          "precipitationProbability": 20,
+          "precipitation": "강수없음",
+          "condition": "구름 많음"
+        },
+        {
+          "at": "2026-12-30T20:00:00+09:00",
+          "temperature": 2,
+          "humidity": 75,
+          "precipitationProbability": 30,
+          "precipitation": "강수없음",
+          "condition": "흐림"
+        },
+        {
+          "at": "2026-12-30T21:00:00+09:00",
+          "temperature": 2,
+          "humidity": 75,
+          "precipitationProbability": 30,
+          "precipitation": "강수없음",
+          "condition": "흐림"
+        },
+        {
+          "at": "2026-12-30T22:00:00+09:00",
+          "temperature": 2,
+          "humidity": 75,
+          "precipitationProbability": 30,
+          "precipitation": "강수없음",
+          "condition": "흐림"
         }
       ],
       "daily": [
@@ -566,7 +566,7 @@
         },
         {
           "date": "2026-12-30",
-          "min": -1,
+          "min": 2,
           "max": 7,
           "precipitationProbability": 30,
           "condition": "구름 많음"
@@ -594,23 +594,23 @@
         },
         {
           "date": "2027-01-03",
-          "min": -4.9,
-          "max": 0.1,
-          "precipitationProbability": 18,
+          "min": -4.7,
+          "max": 0.2,
+          "precipitationProbability": 10,
           "condition": "흐림"
         },
         {
           "date": "2027-01-04",
-          "min": -2.7,
-          "max": 4.6,
+          "min": -2.8,
+          "max": 4.4,
           "precipitationProbability": 12,
-          "condition": "구름 조금"
+          "condition": "흐림"
         },
         {
           "date": "2027-01-05",
           "min": -4.1,
           "max": 1,
-          "precipitationProbability": 3,
+          "precipitationProbability": 6,
           "condition": "흐림"
         }
       ],
