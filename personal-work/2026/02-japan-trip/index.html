@@ -495,17 +495,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk-head small{display:block;font-size:11px;color:var(--ink-2)}
 .wk-head:first-child{left:0;z-index:4;line-height:40px;font-size:11px}
 .wk-head.current{background:#deebff;color:var(--accent)}
-.wk-axis,.wk-day{height:2280px;position:relative}
+.wk-axis,.wk-day{height:var(--wk-height);position:relative}
 .wk-axis{position:sticky;left:0;z-index:2;background:white;font:11px/20px var(--font-num);text-align:center;color:var(--ink-2)}
-.wk-axis div{height:120px}
-.wk-day{display:flex;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 60px,#eff2f7 60px 61px,transparent 61px 120px)}
+.wk-axis div{height:60px}.wk-axis{overflow:hidden}
+.wk-day{display:flex;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 30px,#eff2f7 30px 31px,transparent 31px 60px)}
 .wk-lane{flex:1;min-width:0;position:relative}
 .wk-lane+.wk-lane{border-left:1px dashed var(--line)}
 .wk-person{position:absolute;top:6px;width:100%;font-size:10px;text-align:center;color:var(--ink-2)}
 .weekly .wk-event{position:absolute;left:2px;width:calc(100% - 4px);overflow:hidden;background:var(--tone);color:white;border:1px solid var(--tone);border-radius:6px;font-size:12px;font-weight:600;line-height:16px;text-align:left;padding:3px 5px;display:flex;flex-direction:column;align-items:flex-start;word-break:break-word}
+.wk-event:not(.short) span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;flex-shrink:0}
 .wk-event time{font-size:11px;white-space:nowrap;opacity:.94}
 .weekly .wk-event.optional{background:white;color:var(--tone);border-style:dashed}
-.weekly .wk-event.short{display:block;white-space:nowrap;text-overflow:ellipsis;padding:0 3px;font-size:11px}
+.weekly .wk-event.short{display:block;white-space:nowrap;text-overflow:ellipsis;padding:0 3px;font-size:11px;line-height:15px}
 .wk-event:hover,.wk-event:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .wk-now{position:absolute;left:0;right:0;border-top:2px solid #df352b;pointer-events:none}
 #wk-info{color:var(--ink);border:0;border-radius:16px;padding:22px;width:min(90vw,420px);margin:auto;box-shadow:0 16px 70px #17203333}
@@ -1843,12 +1844,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function minutes(t){ return /^\d\d:\d\d$/.test(t)?Number(t.slice(0,2))*60+Number(t.slice(3)):null; }
   function weekDays(){ return DAYS.slice(week*7,week*7+7); }
   function md(d){return d.d.split('-').map(Number).join('.');}
+  // One pixel per minute. Measure only lanes visible for the selected travelers.
+  var wkStart, wkEnd;
   function wkLane(day,key){
     var items=day.split?day.lanes[key]:day.items;
     var who=day.split?(key==='c'?NICK.c:NICK.a+'·'+NICK.b):'';
     var lane=document.createElement('div');
     lane.className='wk-lane';
     if(who && view!=='all') lane.innerHTML='<div class="wk-person">'+esc(who)+'</div>';
+    var bottom=0;
     items.forEach(function(it,i){
       var start=minutes(it[0]); if(start===null) return;
       var j=i+1;
@@ -1861,9 +1865,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       var label=md(day)+' '+day.w+' · '+it[0]+' · '+type+(who?' · '+who:'');
       var detail=it[1]+items.slice(i+1,j).map(function(x){return '\n\n'+x.filter(function(_,n){return n<2;}).filter(Boolean).join(' · ');}).join('');
       var b=document.createElement('button');
-      b.type='button'; b.className='wk-event'+(optional?' optional':'')+(duration<22?' short':'');
-      b.style.cssText='--tone:'+tones[type]+';top:'+((start-300)*2)+'px;height:'+(duration*2-2)+'px';
-      b.innerHTML='<time>'+it[0]+'</time> '+esc(title);
+      // Give short transfers one readable line and leave room before the next card.
+      var top=Math.max(start,bottom);
+      bottom=Math.max(top+20,start+duration);
+      wkStart=Math.min(wkStart,start);
+      wkEnd=Math.max(wkEnd,bottom);
+      b.type='button'; b.className='wk-event'+(optional?' optional':'')+(bottom-top<44?' short':'');
+      b.style.cssText='--tone:'+tones[type]+';top:calc('+top+'px - var(--wk-origin));height:'+(bottom-top-2)+'px';
+      b.style.setProperty('--lines',Math.max(1,Math.floor((bottom-top-26)/16)));
+      b.innerHTML='<time>'+it[0]+'</time> <span>'+esc(title)+'</span>';
       b.title=detail; b.setAttribute('aria-label',label+' '+detail);
       b.onclick=function(){
         $('wk-title').textContent=label;
@@ -1879,7 +1889,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var now=new Date(Date.now()+32400000), line=grid.querySelector('.wk-now');
     if(line) line.remove();
     var col=$('wk-'+now.toISOString().slice(5,10)), m=now.getUTCHours()*60+now.getUTCMinutes();
-    if(col && m>=300) col.insertAdjacentHTML('beforeend','<div class="wk-now" style="top:'+((m-300)*2)+'px"></div>');
+    if(col && m>=wkStart && m<wkEnd) col.insertAdjacentHTML('beforeend','<div class="wk-now" style="top:'+(m-wkStart)+'px"></div>');
   }
   function renderWeek(){
     var available=DAYS.some(function(d){return sees(d.who,view)&&iso(d)===today;});
@@ -1890,16 +1900,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       return ds.length?'<button type="button" data-week="'+n+'" aria-pressed="'+(n===week)+'">'+(n+1)+'주차 · '+md(ds[0])+' – '+md(ds[ds.length-1])+'</button>':'';
     }).join('');
     var days=weekDays().filter(function(d){return sees(d.who,view);});
+    wkStart=1440; wkEnd=0;
+    var columns=days.map(function(d){
+      var col=document.createElement('div'); col.className='wk-day'; col.id='wk-'+d.d;
+      (d.split&&view==='all'?['ab','c']:[view]).forEach(function(k){col.appendChild(wkLane(d,k));});
+      return col;
+    });
+    if(!wkEnd){ grid.textContent='시간이 정해진 일정이 없습니다.'; return; }
+    wkStart=Math.floor(wkStart/60)*60;
+    wkEnd=Math.ceil(wkEnd/30)*30;
+    grid.style.setProperty('--wk-origin',wkStart+'px');
+    grid.style.setProperty('--wk-height',(wkEnd-wkStart)+'px');
     grid.style.gridTemplateColumns='52px '+days.map(function(d){return d.split&&view==='all'?'minmax(188px,1.5fr)':'minmax(121px,1fr)';}).join(' ');
     grid.innerHTML='<div class="wk-head">시간</div>'+days.map(function(d){
       var city=cityOf(d,view);
       return '<a class="wk-head'+(iso(d)===today?' current':'')+'" style="--city:var(--'+city+')" href="#'+idOf(d.d)+'">'+md(d)+' '+d.w+'<small>'+(d.split&&view==='all'?'<span class="wk-split"><span>강슛돌·이힝구</span><span>호호 귀국</span></span>':CITY[city].ko)+'</small></a>';
-    }).join('')+'<div class="wk-axis">'+Array.from({length:19},function(_,i){return '<div>'+String(i+5).padStart(2,'0')+':00</div>';}).join('')+'</div>';
-    days.forEach(function(d){
-      var col=document.createElement('div'); col.className='wk-day'; col.id='wk-'+d.d;
-      (d.split&&view==='all'?['ab','c']:[view]).forEach(function(k){col.appendChild(wkLane(d,k));});
-      grid.appendChild(col);
-    });
+    }).join('')+'<div class="wk-axis">'+Array.from({length:Math.ceil((wkEnd-wkStart)/60)},function(_,i){return '<div>'+String(i+wkStart/60).padStart(2,'0')+':00</div>';}).join('')+'</div>';
+    columns.forEach(function(col){grid.appendChild(col);});
     updateClock();
   }
   $('wk-key').innerHTML=Object.keys(tones).map(function(k){return '<span style="--tone:'+tones[k]+'">'+k+'</span>';}).join('');
@@ -1908,7 +1925,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   $('wk-weeks').onclick=function(e){
     if(!e.target.hasAttribute('data-week')) return;
     week=Number(e.target.dataset.week); renderWeek(); viewport.scrollLeft=0;
-    viewport.scrollTop=week?480:0;
+    viewport.scrollTop=0;
     $('wk-weeks').querySelector('[aria-pressed=true]').focus({preventScroll:true});
   };
   $('wk-today').onclick=function(){
