@@ -517,14 +517,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .unawa-body dl{display:grid;grid-template-columns:70px 1fr;gap:6px;margin:14px 0}
 .unawa-body dt{color:var(--ink-2)}
 .unawa-body dd{margin:0}
-.unawa-code{font:600 15px var(--font-num);letter-spacing:1px}
+.unawa-code{font:700 21px var(--font-num);letter-spacing:1px}
 .unawa-alert{padding:10px;border-radius:7px;background:#fff3e6;color:#8d390a;font-weight:600}
 .unawa-photo{margin:12px 0}
 .unawa-photo img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}
 .unawa-photo a{display:block;text-align:center;color:var(--accent);font-weight:600;font-size:13px}
 .unawa-actions{display:flex;flex-wrap:wrap;gap:8px}
 .unawa-actions a{color:var(--accent);background:var(--soft);padding:8px 10px;border-radius:7px;font-size:13px;font-weight:600}
-@media(max-width:600px){.unawa summary strong{width:100%}.unawa-body{padding:12px;font-size:13px}.unawa-help{display:block}}
+@media(max-width:600px){.unawa summary strong{width:100%}.unawa-body{padding:12px;font-size:13px}}
 /* Weekly timetable */
 .weekly{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .weekly summary{display:flex;align-items:center;cursor:pointer;font-size:16px;font-weight:700;min-height:36px}
@@ -621,14 +621,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <summary><strong>쿄우나와 본점 · 예약 확인</strong><span>2.25 목 · 18:00 · 3명</span></summary>
         <div class="unawa-body">
           <b>타베로그 예약 완료 · 확인 메일 발송됨</b>
-          <label style="display:block;margin:10px 0;font-size:13px">내 기기에서 예약 확인서 보기<input type="file" accept="image/png,image/jpeg" class="unawa-file" style="display:block;width:100%;margin:6px 0"></label>
-          <small>선택한 이미지는 이 탭에서만 보이며 서버에 업로드되지 않습니다.</small>
-          <div class="unawa-photo" hidden></div>
+          <p lang="ja">予約番号 <strong class="unawa-code">ZLKNA5S5NH</strong></p>
+          <div class="unawa-photo"><a href="kyoto-unawa-reservation-1.png" target="_blank" rel="noopener noreferrer"><img src="kyoto-unawa-reservation-1.png" width="1275" height="1650" alt="타베로그 쿄우나와 본점 2월 25일 18시 3명 예약 확인서">원본 크기로 보기 ↗</a></div>
           <p lang="ja">京うな和 本店 四条堺町　2027年2月25日（木）18:00　3名様　お席のみ</p>
           <dl>
             <dt>이용 시간</dt><dd>18:00–19:30 · 1시간 30분</dd>
             <dt>예약 내용</dt><dd>좌석만 예약 · 좌석 지정 없음 · 메뉴는 현장에서 선택 · 당일 현장 결제</dd>
-            <dt>예약번호</dt><dd><strong class="unawa-code">••••••S5NH</strong> <small class="unawa-help">전체 번호는 확인 메일에서 확인하세요.</small></dd>
             <dt>위치</dt><dd>교토시 나카교구 야오야초 553-2 · 시조역 도보 5~10분</dd>
           </dl>
           <p class="unawa-alert">15분 늦으면 예약이 취소됩니다. 늦을 것 같으면 바로 매장에 전화하세요. 당일 무연락 취소 시 1인 ¥5,500, 3명 총 ¥16,500입니다.</p>
@@ -1947,30 +1945,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var el=target && document.getElementById(target);
     if(el) el.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
   }
-  // The selected confirmation stays in this tab. No upload or persistent storage.
-  var localReceipt='';
-  document.addEventListener('change',function(e){
-    if(!e.target.matches('.unawa-file')) return;
-    var file=e.target.files[0];
-    if(!file) return;
-    if(localReceipt) URL.revokeObjectURL(localReceipt);
-    localReceipt=URL.createObjectURL(file);
-    document.querySelectorAll('.unawa-photo').forEach(function(box){
-      var a=document.createElement('a'),img=new Image();
-      a.href=img.src=localReceipt;
-      img.alt='쿄우나와 예약 확인서';
-      a.target='_blank';a.rel='noopener noreferrer';
-      a.append(img,'원본 크기로 보기 ↗');
-      box.replaceChildren(a);
-      box.hidden=false;
-    });
-  });
   function route(keepScroll){
     var h=(location.hash||'').slice(1); target='';
     if(/^unawa(?:-[A-Z0-9]{6}S5NH)?$/.test(h)){
       if(h.length>5){
-        $('unawa').querySelector('.unawa-code').textContent=h.slice(6);
-        $('unawa').querySelector('.unawa-help').hidden=true;
         history.replaceState(null,'',location.pathname+location.search+'#unawa');
       }
       page='overview'; target='unawa'; $('unawa').open=true;
