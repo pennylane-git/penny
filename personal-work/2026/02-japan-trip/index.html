@@ -519,6 +519,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fare-row strong{color:var(--ink)}
 .fare-row+.fare-row{margin-top:10px}
 @media(max-width:600px){.fare-row{grid-template-columns:1fr;gap:3px}.fare-day{grid-template-columns:48px 1fr;gap:5px}.fare-day a{font-size:12px}}
+.vq-form{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.vq-form input{flex:1 1 220px;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:16px var(--font-num);background:var(--surface);color:var(--ink)}
+.vq-form button,.vq-lock{padding:11px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:600 14px var(--font-ko);cursor:pointer}
+.vq-msg{min-height:1.5em;margin:0;font-size:13.5px;color:var(--ink-2)}
+.vq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 22px}
+.vq-grid figure{margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center}
+.vq-grid img{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;image-rendering:pixelated}
+.vq-grid figcaption{margin-top:8px;font:600 14px var(--font-ko);color:#1b2333}
+@media(max-width:600px){.vq-grid{grid-template-columns:1fr}}
 .unawa{margin:14px 0 4px;border:1px solid #bddfd1;border-radius:12px;overflow:hidden;scroll-margin-top:138px;color:var(--ink);text-align:left;background:white}
 .unawa summary{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;padding:13px 15px;cursor:pointer;color:#105e48;background:#edf8f3;font-size:14px}
 .unawa summary::-webkit-details-marker{display:none}
@@ -681,8 +690,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <colgroup><col class="c-ticket"><col class="c-amt"><col class="c-amt"></colgroup>
             <thead><tr><th scope="col">티켓</th><th scope="col">1인</th><th scope="col">3명</th></tr></thead>
             <tbody>
-              <tr><td><b>1일권 (스튜디오 패스)</b><small>입장에 꼭 필요</small></td><td>¥8,400~¥11,900<small>약 6.9만~9.7만원</small></td><td>¥25,200~¥35,700<small>약 20.6만~29.2만원</small></td></tr>
-              <tr><td><b>익스프레스 8</b><small>닌텐도 월드 입장 포함</small></td><td colspan="2">구매 완료 · 결제 금액 미입력</td></tr>
+              <tr><td><b>1일권 (스튜디오 패스)</b><small>입장에 꼭 필요</small></td><td>¥8,900<small>약 7.3만원 · 구매 완료</small></td><td>¥26,700<small>약 21.9만원</small></td></tr>
+              <tr><td><b>익스프레스 8</b><small>닌텐도 월드 입장 포함</small></td><td>¥25,900<small>약 21.2만원 · 구매 완료</small></td><td>¥77,700<small>약 63.6만원</small></td></tr>
               <tr><td><b>닌텐도 월드 입장</b><small>확약권이 든 익스프레스로 · 앱 정리권 필요 없음</small></td><td>익스프레스에 포함</td><td>익스프레스에 포함</td></tr>
             </tbody>
           </table>
@@ -904,6 +913,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
   </section>
 
+  <section class="sec" id="sec-voucher" data-page="voucher" aria-labelledby="h-voucher" hidden>
+    <div class="sec-h"><h2 id="h-voucher">입장권·바우처</h2><p>03.01 월 · 유니버설 스튜디오 재팬 · 3명</p></div>
+    <article class="panel wide">
+      <h3>USJ 입장권 · 익스프레스 8 QR</h3>
+      <p class="pick">입장권 3장 · 익스프레스 8 3장 · 비밀번호를 넣으면 QR이 보입니다</p>
+      <p class="note"><b>현장에는 원본 PDF를 가져가세요</b> 입장권에는 자르거나 사진으로 찍은 이미지로는 입장할 수 없다고, 익스프레스에는 QR만 잘라 내거나 가공하면 무효라고 적혀 있습니다. 이 화면은 확인용입니다.</p>
+      <form class="vq-form" id="vq-form"><input id="vq-pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="QR 비밀번호" placeholder="비밀번호"><button type="submit">QR 보기</button></form>
+      <p class="vq-msg" id="vq-msg" role="status"></p>
+      <div id="vq-out"></div>
+    </article>
+  </section>
+
   <section class="sec" id="sec-budget" data-page="budget" aria-labelledby="h-budget">
     <div class="sec-h"><h2 id="h-budget">예산</h2><p>교토·오사카 03.02까지 · 돈카츠·장어·오마카세 외 식비 제외 · 원화는 100엔 = 818.51원</p></div>
     <div class="budget">
@@ -915,8 +936,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <tr><td><b>숙소 · 교토역 근처 2박</b><small>02.25 → 02.27 · 이비스 스타일 교토 스테이션 예약 완료 · 트윈 187,231원(환불 불가) + 호호 더블 130,566원 · 1인은 셋으로 나눈 평균</small></td><td class="num">약 ¥12,900</td><td class="num">10.6만원</td><td class="num">31.8만원</td></tr>
             <tr><td><b>숙소 · 오사카 난바 3박</b><small>02.27 → 03.02 · 미마루 어넥스 예약 완료(예약번호 1803254069) · 3박 ¥87,532(약 71.6만원) · 02.18 결제 예정</small></td><td class="num">약 ¥29,200</td><td class="num">23.9만원</td><td class="num">71.6만원</td></tr>
             <tr><td><b>숙박세 · 교토 2박 + 오사카 3박</b><small>아고다 가격에 없으면 체크인 때 따로 냄 · 교토 1인 1박 강슛돌·이힝구 ¥200(약 1,600원), 호호 ¥400(약 3,300원) · 오사카 ¥200(약 1,600원)</small></td><td class="num">약 ¥1,000~¥1,400</td><td class="num">0.8만~1.1만원</td><td class="num">2.8만원</td></tr>
-            <tr><td><b>USJ 1일권</b><small>구매 완료 · 기존 예상가</small></td><td class="num">¥8,400~¥11,900</td><td class="num">6.9만~9.7만원</td><td class="num">20.6만~29.2만원</td></tr>
-            <tr><td><b>익스프레스 8</b><small>구매 완료 · 결제액 미반영, 금액은 기존 4종 예산</small></td><td class="num">약 ¥6,800~¥19,000</td><td class="num">5.6만~15.6만원</td><td class="num">16.7만~46.7만원</td></tr>
+            <tr><td><b>USJ 1일권</b><small>03.01 월 · 구매 완료 · 티켓에 적힌 금액</small></td><td class="num">¥8,900</td><td class="num">7.3만원</td><td class="num">21.9만원</td></tr>
+            <tr><td><b>익스프레스 8</b><small>닌텐도 월드 입장 포함 · 구매 완료 · 티켓에 적힌 금액</small></td><td class="num">¥25,900</td><td class="num">21.2만원</td><td class="num">63.6만원</td></tr>
             <tr><td><b>02.25 하루카</b><small>간사이공항 → 교토역 · 외국인 할인 편도 · 2026.11 이후 가격</small></td><td class="num">약 ¥2,700</td><td class="num">2.2만원</td><td class="num">6.6만원</td></tr>
             <tr><td><b>03.01 USJ 왕복</b><small>닛폰바시 ↔ 유니버설시티 · 편도 약 ¥580(약 4,700원)</small></td><td class="num">약 ¥1,160</td><td class="num">0.9만원</td><td class="num">2.8만원</td></tr>
             <tr><td><b>교토 시내 교통</b><small>02.25 JR 이나리 왕복 + 지하철 시조 왕복 · 02.26 시버스 고조자카 + 지하철 시조 → 교토 · 02.27 JR 아라시야마 왕복</small></td><td class="num">약 ¥1,670</td><td class="num">1.4만원</td><td class="num">4.1만원</td></tr>
@@ -934,11 +955,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <tr><td><b>02.28 저녁 스시후미야 오마카세</b><small>20품 코스 하나 · 세금·봉사료 포함 · 음료 별도</small></td><td class="num">¥11,000</td><td class="num">9.0만원</td><td class="num">27.0만원</td></tr>
             <tr><td><b>02.25 돈카츠 카츠다 교토역앞점 점심</b><small>돈카츠 정식 3인 · 약 ¥5,910</small></td><td class="num">약 ¥1,970</td><td class="num">1.6만원</td><td class="num">4.8만원</td></tr>
             <tr><td><b>02.25 쿄우나와 본점 저녁</b><small>3명 · 좌석 예약 완료 · 현장 주문 예상액, 음료 별도</small></td><td class="num">¥5,610</td><td class="num">4.6만원</td><td class="num">13.8만원</td></tr>
-            <tr class="sum"><td>합계 (USJ는 기존 예상가 · 익스프레스 8 실결제액 미반영)</td><td class="num">약 ¥89,500~¥112,000</td><td class="num">73.3만~91.7만원</td><td class="num">225.0만~264.6만원</td></tr>
+            <tr class="sum"><td>합계 (USJ 실제 금액·돈카츠·장어·스시 포함)</td><td class="num">약 ¥109,100~¥115,900</td><td class="num">89.3만~94.9만원</td><td class="num">273.2만~274.1만원</td></tr>
             </tbody>
         </table>
       </div>
-      <p class="rate">숙소 금액은 아고다 기준입니다. 교토는 이비스 스타일 교토 스테이션 두 방을 모두 예약했습니다. 강슛돌·이힝구 트윈 2박 187,231원(환불 불가), 호호 더블 2박 130,566원(결제 완료)이고 둘 다 세금·수수료 포함입니다. 교토 숙박세는 트윈 요금이 1인 1박 ¥6,000(약 4.9만원) 아래라 강슛돌·이힝구는 ¥200(약 1,600원), 호호는 ¥400(약 3,300원)으로 잡았습니다. 오사카 미마루 어넥스는 3박 ¥87,532(약 71.6만원)이고 2027.02.18에 결제됩니다(예약번호 1803254069). 엔화로 결제되면 그날 환율에 따라 원화 금액이 조금 달라집니다. 교토 트윈 예약 내역을 보니 세금 17,021원이 객실 가격의 딱 10%(소비세)라 숙박세는 아고다 금액에 들어 있지 않았습니다. 그래서 숙박세는 체크인 때 따로 내는 것으로 더했습니다. 1인 합계는 교토 객실별 실제 원화 요금과 각자의 숙박세·교통비를 적용했습니다. 강슛돌·이힝구는 1인 약 73.3만~86.4만원, 호호는 약 78.5만~91.7만원입니다. 3명 합계는 반올림 전 금액을 더했습니다. 아직 빠진 것: 카츠다·쿄우나와·스시 오마카세 외 식비, 02.28 노다한신 가는 택시, 강슛돌·이힝구의 03.02~03.04 오사카 숙소 2박과 도시세, 03.04 신칸센(1인 약 ¥10,950·9.0만원)부터의 비용. 환율은 하나은행 매매기준율(2026.12.31 고시 · 2027.01.02 확인) 100엔 = 818.51원이고, 카드 결제나 환전 때는 수수료가 붙어 조금 더 나옵니다.</p>
+      <p class="rate">숙소 금액은 아고다 기준입니다. 교토는 이비스 스타일 교토 스테이션 두 방을 모두 예약했습니다. 강슛돌·이힝구 트윈 2박 187,231원(환불 불가), 호호 더블 2박 130,566원(결제 완료)이고 둘 다 세금·수수료 포함입니다. 교토 숙박세는 트윈 요금이 1인 1박 ¥6,000(약 4.9만원) 아래라 강슛돌·이힝구는 ¥200(약 1,600원), 호호는 ¥400(약 3,300원)으로 잡았습니다. 오사카 미마루 어넥스는 3박 ¥87,532(약 71.6만원)이고 2027.02.18에 결제됩니다(예약번호 1803254069). 엔화로 결제되면 그날 환율에 따라 원화 금액이 조금 달라집니다. 교토 트윈 예약 내역을 보니 세금 17,021원이 객실 가격의 딱 10%(소비세)라 숙박세는 아고다 금액에 들어 있지 않았습니다. 그래서 숙박세는 체크인 때 따로 내는 것으로 더했습니다. 1인 합계는 교토 객실별 실제 원화 요금과 각자의 숙박세·교통비를 적용했습니다. 강슛돌·이힝구는 1인 약 89.3만~89.6만원, 호호는 약 94.5만~94.9만원입니다. USJ 입장권과 익스프레스 8은 티켓에 적힌 엔화 금액을 위 환율로 바꾼 값입니다. 3명 합계는 반올림 전 금액을 더했습니다. 아직 빠진 것: 카츠다·쿄우나와·스시 오마카세 외 식비, 02.28 노다한신 가는 택시, 강슛돌·이힝구의 03.02~03.04 오사카 숙소 2박과 도시세, 03.04 신칸센(1인 약 ¥10,950·9.0만원)부터의 비용. 환율은 하나은행 매매기준율(2026.12.31 고시 · 2027.01.02 확인) 100엔 = 818.51원이고, 카드 결제나 환전 때는 수수료가 붙어 조금 더 나옵니다.</p>
     </div>
     <div class="osaka-grid">
       <article class="panel wide">
@@ -1343,7 +1364,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
 
   /* ---------- pages (tabs) ---------- */
-  var PAGES=[['overview','개요'],['kyoto','교토'],['osaka','오사카'],['hiroshima','히로시마'],['matsuyama','마쓰야마'],['food','맛집'],['video','영상 정리'],['budget','예산·교통']];
+  var PAGES=[['overview','개요'],['kyoto','교토'],['osaka','오사카'],['hiroshima','히로시마'],['matsuyama','마쓰야마'],['food','맛집'],['video','영상 정리'],['budget','예산·교통'],['voucher','입장권·바우처']];
   var page='overview', target='';
   function cityVisible(key,view){ return DAYS.some(function(d){ return sees(d.who,view) && cityOf(d,view)===key; }); }
   function renderTabs(view){
@@ -2238,7 +2259,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   (function(){
     var BASE=818.51, rateEl=$('fx-rate'), yenEl=$('fx-yen'), out=$('fx-out'), tbl=$('fx-tbl');
     if(!rateEl) return;
-    var ROWS=[['1인 예산 합계',236332/3-710,288172/3,93615.5,130566],['3명 예산 합계',236092,284392,317797,317797],['USJ 1일권',8400,11900],['기존 4종 예산 · 8종 결제액 미반영',6800,19000],['1만 엔',10000]];
+    var ROWS=[['1인 예산 합계',236332/3-710+19600,288172/3+3900,93615.5,130566],['3명 예산 합계',294892,296092,317797,317797],['USJ 1일권',8900],['익스프레스 8',25900],['1만 엔',10000]];
     try{ var saved=parseFloat(localStorage.getItem('jp-trip-fx-20270102')); if(saved>0) rateEl.value=saved; }catch(e){}
     function won(y,r){ var w=y*r/100; return w>=10000 ? (Math.round(w/1000)/10).toFixed(1)+'만원' : (Math.round(w/100)*100).toLocaleString('ko-KR')+'원'; }
     function yen(y){ return '¥'+Math.round(y).toLocaleString('ja-JP'); }
@@ -2256,6 +2277,41 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     }
     rateEl.addEventListener('input',upd); yenEl.addEventListener('input',upd); upd();
   })();
+})();
+</script>
+<script>
+/* QR은 AES-GCM으로 암호화해 담았습니다. 비밀번호나 원본 QR은 저장소에 올리지 않습니다. */
+(function(){
+  var E={"it":600000,"salt":"RrDwT1xvxaBipsM5XUZSEw==","iv":"Df82c7GRQOx52H4o","data":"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"};
+  var $=function(id){ return document.getElementById(id); };
+  function bytes(b){ return Uint8Array.from(atob(b),function(c){ return c.charCodeAt(0); }); }
+  function lock(){ $('vq-out').textContent=''; $('vq-form').hidden=false; $('vq-form').style.display=''; $('vq-msg').textContent=''; }
+  function show(list){
+    var out=$('vq-out'); out.textContent='';
+    ['입장권','익스프레스 8'].forEach(function(k){
+      var h=document.createElement('h4'); h.textContent=k; out.appendChild(h);
+      var g=document.createElement('div'); g.className='vq-grid';
+      list.filter(function(x){ return x.k===k; }).forEach(function(x){
+        var f=document.createElement('figure'), im=document.createElement('img'), c=document.createElement('figcaption');
+        im.src=x.img; im.alt=k+' '+x.n+' QR 코드'; c.textContent=k+' · '+x.n+'번'; f.append(im,c); g.appendChild(f);
+      });
+      out.appendChild(g);
+    });
+    var b=document.createElement('button'); b.type='button'; b.className='vq-lock'; b.textContent='다시 잠그기'; b.onclick=lock; out.appendChild(b);
+  }
+  $('vq-form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var pw=$('vq-pw').value.toLowerCase().replace(/[^a-z0-9]/g,''); if(!pw) return;
+    if(!(window.crypto&&crypto.subtle)){ $('vq-msg').textContent='이 브라우저에서는 열 수 없습니다. https 주소로 접속해 주세요.'; return; }
+    $('vq-msg').textContent='여는 중…';
+    try{
+      var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+      var key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(E.salt),iterations:E.it},k,{name:'AES-GCM',length:256},false,['decrypt']);
+      var d=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(E.iv)},key,bytes(E.data));
+      show(JSON.parse(new TextDecoder().decode(d)));
+      $('vq-pw').value=''; $('vq-msg').textContent=''; $('vq-form').style.display='none';
+    }catch(x){ $('vq-msg').textContent='비밀번호가 맞지 않습니다.'; }
+  });
 })();
 </script>
 </html>
