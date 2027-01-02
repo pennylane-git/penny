@@ -505,6 +505,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .fare-row strong{color:var(--ink)}
 .fare-row+.fare-row{margin-top:10px}
 @media(max-width:600px){.fare-row{grid-template-columns:1fr;gap:3px}.fare-day{grid-template-columns:48px 1fr;gap:5px}.fare-day a{font-size:12px}}
+.unawa{margin:14px 0 4px;border:1px solid #bddfd1;border-radius:12px;overflow:hidden;scroll-margin-top:138px;color:var(--ink);text-align:left;background:white}
+.unawa summary{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;padding:13px 15px;cursor:pointer;color:#105e48;background:#edf8f3;font-size:14px}
+.unawa summary::-webkit-details-marker{display:none}
+.unawa summary span{font-size:13px;font-weight:600}
+.unawa summary:after{content:'펼치기 ﹀';font-size:12px;margin-left:auto}
+.unawa[open] summary:after{content:'접기 ︿'}
+.unawa-body{padding:15px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.unawa-body>b{color:#106647}
+.unawa-body p{margin:8px 0;font-size:13px}
+.unawa-body dl{display:grid;grid-template-columns:70px 1fr;gap:6px;margin:14px 0}
+.unawa-body dt{color:var(--ink-2)}
+.unawa-body dd{margin:0}
+.unawa-code{font:600 15px var(--font-num);letter-spacing:1px}
+.unawa-alert{padding:10px;border-radius:7px;background:#fff3e6;color:#8d390a;font-weight:600}
+.unawa-actions{display:flex;flex-wrap:wrap;gap:8px}
+.unawa-actions a{color:var(--accent);background:var(--soft);padding:8px 10px;border-radius:7px;font-size:13px;font-weight:600}
+@media(max-width:600px){.unawa summary strong{width:100%}.unawa-body{padding:12px;font-size:13px}.unawa-help{display:block}}
 /* Weekly timetable */
 .weekly{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .weekly summary{display:flex;align-items:center;cursor:pointer;font-size:16px;font-weight:700;min-height:36px}
@@ -596,6 +613,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <div id="wk-grid"></div>
         </div>
         <dialog id="wk-info" aria-labelledby="wk-title"><form method="dialog"><button aria-label="닫기">×</button></form><strong id="wk-title"></strong><p></p><a>이날 일정 보기 →</a></dialog>
+      </details>
+      <details class="unawa" id="unawa">
+        <summary><strong>쿄우나와 본점 · 예약 확인</strong><span>2.25 목 · 18:00 · 3명</span></summary>
+        <div class="unawa-body">
+          <b>타베로그 예약 완료 · 확인 메일 발송됨</b>
+          <p lang="ja">京うな和 本店 四条堺町　2027年2月25日（木）18:00　3名様　お席のみ</p>
+          <dl>
+            <dt>이용 시간</dt><dd>18:00–19:30 · 1시간 30분</dd>
+            <dt>예약 내용</dt><dd>좌석만 예약 · 좌석 지정 없음 · 메뉴는 현장에서 선택</dd>
+            <dt>예약번호</dt><dd><strong class="unawa-code">••••••S5NH</strong> <small class="unawa-help">전체 번호는 확인 메일에서 확인하세요.</small></dd>
+            <dt>위치</dt><dd>교토시 나카교구 야오야초 553-2 · 시조역 도보 5~10분</dd>
+          </dl>
+          <p class="unawa-alert">15분 늦으면 예약이 취소됩니다. 늦을 것 같으면 바로 매장에 전화하세요.</p>
+          <div class="unawa-actions"><a href="tel:+81752522233">매장 전화 075-252-2233</a><a href="https://www.google.com/maps/search/?api=1&amp;query=35.004292,135.763567" target="_blank" rel="noopener noreferrer">지도</a><a href="https://kyo-unawa.com/ko/menu/" target="_blank" rel="noopener noreferrer">메뉴</a></div>
+          <p>타베로그 원본은 확인 메일의 ‘예약 내용 확인’에서 예약번호를 입력한 뒤 새로 도착한 메일의 링크로 열 수 있어요.</p>
+        </div>
       </details>
     </div>
   </div>
@@ -879,7 +912,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <tr><td><b>우메다 공중정원 전망대</b><small>02.28 일 16:40 · 온라인가와 현장가가 다름</small></td><td class="num">약 ¥2,000~¥2,400</td><td class="num">1.6만~2.0만원</td><td class="num">4.9만~5.9만원</td></tr>
             <tr><td><b>02.28 저녁 스시후미야 오마카세</b><small>20품 코스 하나 · 세금·봉사료 포함 · 음료 별도</small></td><td class="num">¥11,000</td><td class="num">9.0만원</td><td class="num">27.0만원</td></tr>
             <tr><td><b>02.25 돈카츠 카츠다 교토역앞점 점심</b><small>돈카츠 정식 3인 · 약 ¥5,910</small></td><td class="num">약 ¥1,970</td><td class="num">1.6만원</td><td class="num">4.8만원</td></tr>
-            <tr><td><b>02.25 쿄우나와 본점 저녁</b><small>3명 · 예약 전 · 추천 메뉴 기준, 음료 별도</small></td><td class="num">¥5,610</td><td class="num">4.6만원</td><td class="num">13.8만원</td></tr>
+            <tr><td><b>02.25 쿄우나와 본점 저녁</b><small>3명 · 좌석 예약 완료 · 현장 주문 예상액, 음료 별도</small></td><td class="num">¥5,610</td><td class="num">4.6만원</td><td class="num">13.8만원</td></tr>
             <tr class="sum"><td>합계 (익스프레스 4·돈카츠·장어·스시 포함)</td><td class="num">약 ¥90,200~¥112,000</td><td class="num">73.8만~91.7만원</td><td class="num">226.2만~265.7만원</td></tr>
             </tbody>
         </table>
@@ -1021,7 +1054,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
               <tr><td><b>하루카 간사이공항 → 교토역</b><small>02.25</small></td><td>약 ¥2,700<small>약 2.2만원</small></td><td>외국인 할인 편도</td></tr>
               <tr><td><b>JR 교토 ↔ 이나리</b><small>02.25</small></td><td>약 ¥300<small>약 2,500원</small></td><td>편도 약 ¥150(약 1,200원) · 후시미이나리 입장 무료</td></tr>
               <tr><td><b>돈카츠 카츠다 교토역앞점</b><small>02.25 점심</small></td><td>약 ¥1,970<small>약 1.6만원</small></td><td>12:50 · 돈카츠 정식 기준</td></tr>
-              <tr><td><b>시조역 왕복 + 쿄우나와</b><small>02.25 저녁</small></td><td>¥6,050<small>약 5.0만원</small></td><td>지하철 ¥440 + 장어 요리 ¥5,610 · 음료 별도</td></tr>
+              <tr><td><b>시조역 왕복 + 쿄우나와</b><small>02.25 저녁</small></td><td>¥6,050<small>약 5.0만원</small></td><td>지하철 ¥440 + 장어 요리 예상 ¥5,610 · 음료 별도</td></tr>
               <tr><td><b>시버스 교토역 → 고조자카</b><small>02.26</small></td><td>¥230<small>약 1,900원</small></td><td>시내 버스는 어디까지 타도 같은 요금</td></tr>
               <tr><td><b>기요미즈데라</b><small>02.26</small></td><td>¥500<small>약 4,100원</small></td><td>후시미이나리·야사카 신사·니시키 시장·하나미코지·대나무숲은 무료</td></tr>
               <tr><td><b>지하철 시조 → 교토</b><small>02.26</small></td><td>약 ¥220<small>약 1,800원</small></td><td>숙소로 돌아올 때</td></tr>
@@ -1036,7 +1069,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
       <article class="panel wide">
         <h3>교토 맛집</h3>
-        <p class="pick">02.25 19:00 쿄우나와 본점 · 3명 · 예약 전 · <a href="https://tabelog.com/kr/kyoto/A2601/A260201/26034563/" target="_blank" rel="noopener">타베로그 예약</a> · <a class="jump" href="#food">맛집 리스트 보기</a></p>
+        <p class="pick">02.25 18:00 쿄우나와 본점 · 3명 예약 완료 · <a href="#unawa">예약 확인</a> · <a class="jump" href="#food">맛집 리스트 보기</a></p>
         <p class="src">출처: 네이버 체크인데이 일본여행카페 <a href="https://cafe.naver.com/20daelee/953006" target="_blank" rel="noopener">'교토 여행 총정리★2027최신'</a>(2026.11.13 작성). 이동 시간은 카페 글과 일반 노선 기준 대략치이고, 원화는 100엔 = 818.51원으로 계산했습니다.</p>
       </article>
 
@@ -1080,9 +1113,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       ['14:40','후시미이나리 신사 · 센본도리이 → 요쓰쓰지 전망대 (왕복 1시간 반 안팎, 교토 시내 전망)',''],
       ['16:30','JR 나라선 이나리역 → 교토역 (약 5분, 편도 약 ¥150·1,200원)','m',[["ic","이나리역 → 교토역","JR 나라선 보통열차"]]],
       ['16:45','숙소 체크인, 휴식','s'],
-      ['18:20','숙소 → 교토역 → 시조역 → 쿄우나와 본점 (도보 포함 약 25~30분)','m',[["ic","교토역 → 시조역","가라스마선 국제회관 방면 · ¥220 · 시조역에서 식당까지 도보 약 5~10분"]]],
-      ['19:00','쿄우나와 본점 저녁 · 시조 사카이마치 · 3명 · 예약 전 · 히츠마부시 상, 아와세주 상, 시라야키 히츠마부시 각 1개 추천 · 1인 ¥5,610(약 4.6만원), 음료 별도 · 마지막 주문 20:00','e'],
-      ['20:15','식당 → 시조역 → 교토역 → 숙소 (20:40쯤 도착)','m',[["ic","시조역 → 교토역","가라스마선 다케다 방면 · ¥220"]]],
+      ['17:20','숙소 → 교토역 → 시조역 → 쿄우나와 본점 (도보 포함 약 25~30분)','m',[["ic","교토역 → 시조역","가라스마선 국제회관 방면 · ¥220 · 시조역에서 식당까지 도보 약 5~10분"]]],
+      ['18:00','쿄우나와 본점 저녁 · 3명 예약 완료 · 18:00~19:30 · 좌석만 예약, 메뉴는 현장 선택 · 15분 지각 시 취소되므로 늦으면 075-252-2233으로 전화','e'],
+      ['19:30','식당 → 시조역 → 교토역 → 숙소 (19:55쯤 도착)','m',[["ic","시조역 → 교토역","가라스마선 다케다 방면 · ¥220"]]],
       ['비행기 지연 시','많이 늦어지면 후시미이나리는 02.26 아침으로 옮기기','t']]},
     {d:'02-26',w:'금',city:'kyoto',who:'abc',sum:'기요미즈데라·산넨자카 → 기온 점심 → 니시키 시장, 저녁 교토역',items:[
       ['09:00','숙소 → 역 북쪽 버스 정류장 (걸어서 약 10분) → 시버스 206번 고조자카 (약 15분) · 3명이면 하치조 출구에서 택시도 방법','m',[["ic","교토역 → 고조자카","교토 시버스 206번 기준. 택시는 별도 결제"]]],
@@ -1195,7 +1228,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   ];
 
   var TODO=[
-    {st:'todo',who:'abc',title:'02.25 쿄우나와 본점 저녁 예약 · 19:00 · 3명',body:'시조 사카이마치점 일반석으로 예약하기 · 맛집 탭에서 예약과 메뉴 확인',link:'food',linkText:'맛집 보기'},
+    {st:'done',who:'abc',title:'02.25 쿄우나와 본점 저녁 예약 완료 · 18:00 · 3명',body:'좌석만 예약 · 확인 메일 발송됨 · 15분 지각 시 취소',link:'unawa',linkText:'예약 확인'},
     {st:'todo',who:'ab',title:'고베·히로시마·마쓰야마 숙소 정하기 · 2명',body:'03.02부터는 강슛돌·이힝구 둘입니다. 마쓰야마는 온천 있는 숙소로 잡습니다.',
       list:[['산노미야 근처','03.02 → 03.04 · 2박 · 2명','ab'],['히로시마역 근처','03.04 → 03.07 · 3박 · 2명','ab'],['도고온천 근처','03.07 → 03.10 · 3박 · 2명 · 온천','ab']]},
     {st:'todo',who:'abc',title:'USJ 1일권 3장 사기 (03.01 월) · 12.29(화) 판매 예상',body:'3월 1일분은 입장 62일 전인 12.29(화) 정오에 열릴 가능성이 가장 높습니다(60일 전 0시라는 안내로는 12.31 목). 연말이라 하루 이틀 달라질 수 있어 12.28(월)부터 공식 웹 티켓 스토어를 확인합니다. 처음엔 그날의 가장 싼 가격으로 열리고 팔리면서 오를 수 있어 열리면 바로 삽니다. 03.01은 한국 삼일절 연휴 마지막 날이라 붐빌 수 있습니다. 3명이면 2026년 가격 기준 약 ¥25,200~¥35,700(약 20.6만~29.2만원)이고, 오사카 숙소에서 약 35분 걸립니다.',link:'osaka',linkText:'USJ 정리'},
@@ -1349,7 +1382,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     {c:'kyoto',name:'키치키치 오므라이스',sub:'오므라이스 · 가와라마치',menu:'오므라이스',when:'02.26 점심',note:'예약해야 함'},
     {c:'kyoto',name:'Gion Duck Rice',sub:'오리고기 덮밥 · 기온',menu:'오리고기 덮밥',when:'02.26 점심'},
     {c:'kyoto',name:'미시마테이 본점',sub:'스키야키 · 데라마치',menu:'스키야키',when:'특별한 저녁',note:'비싼 편'},
-    {c:'kyoto',st:'pick',name:'쿄우나와 본점 · 시조 사카이마치',sub:'京うな和 本店 四条堺町 · 야오야초 553-2',menu:'히츠마부시 상 · 아와세주 상 · 시라야키 히츠마부시 각 1개 추천',menuNote:'각 ¥5,610(약 4.6만원) · 3명 ¥16,830(약 13.8만원) · 세금 포함, 음료 별도',when:'02.25 저녁 19:00 · 3명 · 예약 전',note:'시조역 도보 약 5~10분 · 주문 마감 20:00 · 일반석 추천',links:[['예약','https://tabelog.com/kr/kyoto/A2601/A260201/26034563/'],['메뉴','https://kyo-unawa.com/ko/menu/'],['지도','https://www.google.com/maps/search/?api=1&query=35.004292,135.763567'],['블로그','https://blog.naver.com/zmfhrxor0/224534457913']]},
+    {c:'kyoto',st:'booked',name:'쿄우나와 본점 · 시조 사카이마치',sub:'京うな和 本店 四条堺町 · 야오야초 553-2',menu:'히츠마부시 상 · 아와세주 상 · 시라야키 히츠마부시 각 1개 추천',menuNote:'각 ¥5,610(약 4.6만원) · 3명 ¥16,830(약 13.8만원) · 세금 포함, 음료 별도',when:'02.25 18:00~19:30 · 3명 예약 완료',note:'좌석만 예약 · 메뉴는 현장에서 선택 · 15분 늦으면 취소',links:[['매장 정보','https://tabelog.com/kr/kyoto/A2601/A260201/26034563/'],['메뉴','https://kyo-unawa.com/ko/menu/'],['지도','https://www.google.com/maps/search/?api=1&query=35.004292,135.763567'],['블로그','https://blog.naver.com/zmfhrxor0/224534457913']]},
     {c:'kyoto',name:'교토역 라멘코지 · 포르타',sub:'라멘·식당가 · 교토역 빌딩 10층, 지하상가',menu:'라멘 골목과 식당가',when:'02.26 저녁',note:'숙소 바로 앞 교토역 · 카페 글 목록 밖'},
     {c:'kyoto',name:'HARIO CAFE',sub:'카페 · 기요미즈데라 근처',menu:'커피 · 정원이 예쁜 집',when:'02.26 쉬어 가기'},
     {c:'kyoto',name:'타이쇼 하나나',sub:'도미 오차즈케 · 아라시야마',menu:'도미 오차즈케',when:'이번에는 빠짐 · 02.27 점심은 오사카'},
@@ -1480,15 +1513,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   };
   var RIMG={"r0225":[[34.950919,135.729716],[34.999025,135.814174],14,[[34.96119,135.746968],[34.988759,135.796922]]],"r0226":[[34.971446,135.729186],[35.019539,135.813644],14,[[34.981713,135.746438],[35.009276,135.796392]]],"r0227am":[[34.953163,135.630488],[35.049343,135.799402],13,[[34.973702,135.664992],[35.028823,135.764898]]],"r0227":[[34.594802,135.424023],[34.691401,135.592937],13,[[34.615431,135.458527],[34.670792,135.558433]]],"r0228":[[34.645473,135.307125],[34.838441,135.644955],12,[[34.6867,135.376133],[34.79729,135.575947]]],"r0301":[[34.623834,135.384983],[34.720399,135.553897],13,[[34.644455,135.419487],[34.699797,135.519393]]],"r0302c":[[34.162049,134.699556],[34.935711,136.050874],10,[[34.327791,134.975587],[34.771177,135.774843]]],"r0302":[[34.665771,135.147916],[34.714044,135.232374],14,[[34.676077,135.165168],[34.703742,135.215122]]],"r0304":[[34.37044,132.421761],[34.418884,132.506219],14,[[34.380782,132.439013],[34.408546,132.488967]]],"r0305":[[34.151668,132.05143],[34.539446,132.72709],11,[[34.23459,132.189446],[34.456825,132.589074]]],"r0307":[[33.321113,131.270502],[34.876687,133.973138],9,[[33.655546,131.822565],[34.547055,133.421075]]],"r0308":[[33.820992,132.733846],[33.869752,132.818304],14,[[33.831402,132.751098],[33.859346,132.801052]]],"r0309":[[33.310263,132.012246],[34.091723,133.363564],10,[[33.477662,132.288277],[33.925517,133.087533]]],"r0310":[[33.790909,132.659408],[33.888435,132.828322],13,[[33.811735,132.693912],[33.867627,132.793818]]],"v1":[[34.642724,135.460261],[34.69101,135.544719],14,[[34.653033,135.477513],[34.680706,135.527467]]],"v2":[[34.646642,135.425828],[34.743181,135.594742],13,[[34.667258,135.460332],[34.722585,135.560238]]],"v2n":[[34.685967,135.475516],[34.710101,135.517744],15,[[34.691119,135.484142],[34.70495,135.509118]]],"v3":[[34.636375,135.488641],[34.660523,135.530869],15,[[34.64153,135.497267],[34.65537,135.522243]]],"v5":[[34.909614,135.558425],[35.101964,135.896255],12,[[34.950709,135.627433],[35.060945,135.827247]]],"v6":[[34.64214,135.104148],[34.738684,135.273062],13,[[34.662757,135.138652],[34.718086,135.238558]]],"v7":[[34.662164,135.798501],[34.710439,135.882959],14,[[34.672471,135.815753],[34.700137,135.865707]]],"v7h":[[34.821422,134.670466],[34.845516,134.712694],15,[[34.826566,134.679092],[34.840374,134.704068]]]}; // 캡처 지도: [남서, 북동, 캡처 줌, 확대용(줌+1) 범위] · maps/아이디.jpg, maps/아이디-z.jpg
   var ROUTES=[
-    {id:'r0225',legs:[["도보",0.9,"12~15"],["도보 + JR 나라선",3.2,"15~20",150,"JR만 가능","교토역까지 걸어서 약 7분 뒤 승차"],["도보",0.3,"5~10"],["도보",1.5,"35~50"],["도보 하산 + JR 나라선",4.5,"40~55",150,"JR만 가능","이나리역까지 도보 하산"],["가라스마선",1.8,"5~10",220],["도보",0.5,"5~10"],["도보 + 가라스마선",3,"20~30",220]],back:0,backNote:"20:15 식당 출발 → 시조역 → 교토역 → 숙소",city:'kyoto',who:'abc',label:'02.25 목 · 후시미이나리·쿄우나와',stops:[
+    {id:'r0225',legs:[["도보",0.9,"12~15"],["도보 + JR 나라선",3.2,"15~20",150,"JR만 가능","교토역까지 걸어서 약 7분 뒤 승차"],["도보",0.3,"5~10"],["도보",1.5,"35~50"],["도보 하산 + JR 나라선",4.5,"40~55",150,"JR만 가능","이나리역까지 도보 하산"],["가라스마선",1.8,"5~10",220],["도보",0.5,"5~10"],["도보 + 가라스마선",3,"20~30",220]],back:0,backNote:"19:30 식당 출발 → 시조역 → 교토역 → 숙소",city:'kyoto',who:'abc',label:'02.25 목 · 후시미이나리·쿄우나와',stops:[
       {p:'k_hotel',n:'숙소 · 이비스 스타일 교토 스테이션',ja:'イビススタイルズ京都ステーション',t:'12:30',d:'교토역 하치조 출구 바로 앞 · 짐만 맡기고 점심은 카츠다 교토역앞점 · 체크인은 후시미이나리를 다녀와서 16:45쯤'},
       {p:'k_katsuda',n:'교토 돈카츠 카츠다 교토역앞점 (점심)',ja:'京都とんかつ かつ田 京都駅前店',t:'12:50',d:'숙소에서 역을 가로질러 중앙 출구 → 교토타워를 지나 시치조 가라스마, 걸어서 약 15분 · 돈카츠 정식 약 ¥1,970(약 1.6만원) · 11:30~22:00 · 먹고 숙소에 들르지 않고 바로 교토역으로'},
       {p:'k_inari_st',n:'JR 이나리역',ja:'稲荷駅',t:'14:30',d:'교토역에서 JR 나라선 두 정거장(약 5분) · 편도 약 ¥150(약 1,200원)'},
       {p:'k_inari',n:'후시미이나리 신사',ja:'伏見稲荷大社',t:'14:40',d:'주홍 도리이가 이어지는 센본도리이 · 입장 무료'},
       {p:'k_yotsu',n:'요쓰쓰지 전망대',ja:'四ツ辻 伏見稲荷',t:'15:30 무렵',d:'교토 시내가 보이는 중턱 · 여기까지만 오르고 내려와 16:30 기차로 교토역'},
-      {p:'k_station',n:'교토역 · 숙소 체크인',ja:'京都駅',t:'16:45',d:'숙소에서 쉬고 18:20 출발 · 교토역에서 가라스마선 국제회관 방면 탑승'},
-      {p:'k_shijo_st',n:'시조역',ja:'四条駅 京都市営地下鉄',t:'18:40 무렵',d:'시조도리를 따라 다이마루 방향으로 이동'},
-      {p:'k_unawa',n:'쿄우나와 본점 · 시조 사카이마치',ja:'京うな和 本店 四条堺町',g:'https://www.google.com/maps/search/?api=1&query=35.004292,135.763567',t:'19:00',d:'저녁 3명 · 예약 전 · 1인 ¥5,610 예상 · 20:00 주문 마감'}]},
+      {p:'k_station',n:'교토역 · 숙소 체크인',ja:'京都駅',t:'16:45',d:'숙소에서 쉬고 17:20 출발 · 교토역에서 가라스마선 국제회관 방면 탑승'},
+      {p:'k_shijo_st',n:'시조역',ja:'四条駅 京都市営地下鉄',t:'17:40 무렵',d:'시조도리를 따라 다이마루 방향으로 이동'},
+      {p:'k_unawa',n:'쿄우나와 본점 · 시조 사카이마치',ja:'京うな和 本店 四条堺町',g:'https://www.google.com/maps/search/?api=1&query=35.004292,135.763567',t:'18:00~19:30',d:'3명 예약 완료 · 메뉴 현장 선택 · 15분 지각 시 취소, 늦으면 075-252-2233으로 전화'}]},
     {id:'r0226',legs:[["시버스 206번",3.5,"25~35",230,"가능","정류장까지 도보 포함"],["도보",0.8,"10~15"],["도보",0.6,"10"],["도보",1,"15~20"],["도보",1,"15"],["도보",0.5,"7~10"],["도보",0.4,"5~10"],["도보",1.1,"15~20"],["지하철 가라스마선 + 도보",2.1,"10~15",220]],city:'kyoto',who:'abc',label:'02.26 금 · 기요미즈데라·기온',stops:[
       {p:'k_hotel',n:'숙소',ja:'イビススタイルズ京都ステーション',t:'09:00',d:'역 북쪽 버스 정류장까지 걸어서 약 10분 · 3명이면 택시도 방법'},
       {p:'k_gojozaka',n:'고조자카 정류장',ja:'五条坂',t:'09:15',d:'시버스 206번 약 15분, ¥230(약 1,900원) · 여기서 오르막 약 10분'},
@@ -1861,6 +1894,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         }).join('')+'</div>';
       } else { sum=day.sum[view]; body=list(day.lanes[view]); who=view; }
     } else { sum=day.sum; body=list(day.items); }
+    if(day.d==='02-25') body+=$('unawa').outerHTML.replace('id="unawa"','id="unawa-day"');
     return '<article class="day'+(isToday?' today':'')+'" id="'+idOf(day.d)+'">'+
       '<div class="day-date"><span class="dn">'+md[1]+'</span><span class="dm">'+md[0]+'월 · '+day.w+'</span><span class="di">'+(i+1)+'일차</span></div>'+
       '<div class="day-node" aria-hidden="true"></div>'+
@@ -1909,7 +1943,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
   function route(keepScroll){
     var h=(location.hash||'').slice(1); target='';
-    if(/^d\d{4}$/.test(h)){
+    if(/^unawa(?:-[A-Z0-9]{6}S5NH)?$/.test(h)){
+      if(h.length>5){
+        $('unawa').querySelector('.unawa-code').textContent=h.slice(6);
+        $('unawa').querySelector('.unawa-help').hidden=true;
+        history.replaceState(null,'',location.pathname+location.search+'#unawa');
+      }
+      page='overview'; target='unawa'; $('unawa').open=true;
+    } else if(/^d\d{4}$/.test(h)){
       var day=DAYS.filter(function(d){ return idOf(d.d)===h; })[0];
       if(day && sees(day.who,view)){ page=cityOf(day,view); target=h; } else page='overview';
     } else if(PAGES.some(function(p){ return p[0]===h; })) page=h;
