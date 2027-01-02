@@ -457,14 +457,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rmap-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border-top:1px solid var(--line)}
 .rmap{position:relative;z-index:0;isolation:isolate;min-height:400px;background:var(--soft)}
 .park-mode .leg-key{display:none}
-.park-mode .rmap{display:grid;place-items:center;background:#f5f9f6}
-.park-plan{position:relative;width:min(100%,420px);aspect-ratio:400/380}
-.park-plan svg{width:100%;height:100%;display:block}
-.park-plan button{position:absolute;transform:translate(-50%,-50%);width:31%;padding:6px 0;border:1px solid #b4d3c8;border-radius:10px;background:white;color:#163b35;font:700 clamp(11px,3vw,13px)/1.45 var(--font-ko);box-shadow:0 2px 4px #12483912;cursor:pointer}
-.park-plan button small{display:block;font-size:11px;color:#00734f}
-.park-plan button.on,.park-plan button:hover{background:#00694e;color:white}
-.park-plan button:is(.on,:hover) small{color:white}
-.park-plan button:nth-of-type(6):not(.on,:hover){background:#fff3d6;border-color:#edbd60}
+.park-mode .rmap{min-height:390px}
+.park-mode .rpin{border-color:#00734f}
+.park-mode .rpin.on{border-color:#bd3555;background:#bd3555}
+#park-reset{padding:5px 10px;color:#00684a;background:#edf8f3;border:1px solid #bddfd1;border-radius:8px;cursor:pointer}
 .rmap-off{margin:0;padding:24px;color:var(--ink-2)}
 .rstops{list-style:none;margin:0;padding:6px;max-height:400px;overflow:auto;border-left:1px solid var(--line)}
 .rstops li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px;border-radius:10px;cursor:pointer}
@@ -1165,7 +1161,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       ['12:30','기온·가와라마치 점심 · 규카츠 모토무라, 텐동 마키노, Gion Duck Rice 등','e'],
       ['14:00','니시키 시장 → 데라마치·신쿄고쿠 상점가 (니시키 시장은 저녁 전에 닫는 가게가 많음)',''],
       ['15:30','지하철 시조역 → 교토역, 걸어서 숙소 (약 10분), 쉬기','s',[["ic","시조역 → 교토역","교토 지하철 가라스마선"]]],
-      ['18:00','교토역 주변 저녁 (아반티·포르타·라멘코지), 교토타워 야경','e']]},
+      ['18:00','교토역 주변 저녁 (아반티·포르타·라멘코지 또는 토미센), 교토타워 야경','e']]},
     {d:'02-27',w:'토',city:'osaka',who:'abc',sum:'아침 아라시야마 대나무숲 → 오사카 난바로, 아메리카무라·오렌지 스트리트·신사이바시 PARCO 쇼핑, 밤 팀랩 → 도톤보리 야경',items:[
       ['08:00','체크아웃, 짐은 숙소에 맡기기','s'],
       ['08:15','JR 사가노선 교토역 → 사가아라시야마역 (약 15분, 편도 약 ¥240·2,000원)','m',[["ic","교토역 → 사가아라시야마역","JR 사가노선"]]],
@@ -1551,9 +1547,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     o_kaniyoshi:[34.66862,135.49986], o_ebisubashi:[34.66907,135.50130], o_nipponbashi_st:[34.66830,135.50620], o_castle:[34.68718,135.52540],
     o_hankyu_umeda:[34.70542,135.49837], o_cupnoodle:[34.81811,135.42668], o_lucua:[34.70290,135.49570], o_nagai:[34.61235,135.52396],
     o_osaka_st:[34.70190,135.49443], o_skybldg:[34.70529,135.49053], o_nishikujo:[34.68227,135.46631], o_ucity:[34.66782,135.43857],
-    u_gate:[34.6662,135.436], u_blast:[34.663662,135.431996], u_pizza:[34.664206,135.433063],
-    u_world:[34.66675,135.4305], u_mario:[34.668043,135.42986], u_yoshi:[34.668045,135.430173],
-    u_mine:[34.668977,135.43041], u_hippo:[34.668413,135.431884],
+    u_gate:[34.666149,135.436017], u_blast:[34.663678,135.432418], u_pizza:[34.664312,135.433098],
+    u_world:[34.666733,135.430392], u_mario:[34.667967,135.429875], u_yoshi:[34.667973,135.430306],
+    u_mine:[34.668946,135.430566], u_hippo:[34.668464,135.432169],
     o_usj:[34.66564,135.43245], o_asahi:[34.76405,135.52205], o_nankai_namba:[34.66470,135.50150], o_kix:[34.43470,135.24400],
     b_sannomiya:[34.69366,135.19543], b_kazamidori:[34.70139,135.18951], b_anpanman:[34.67843,135.18486], b_meriken:[34.68331,135.18932],
     b_dinner:[34.69300,135.19250],
@@ -1616,7 +1612,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'o_ucity',n:'유니버설시티역',ja:'ユニバーサルシティ駅',t:'08:15',d:'전철 약 29분 · 편도 약 ¥580(약 4,700원)'},
       {p:'o_usj',n:'유니버설 스튜디오 재팬',ja:'ユニバーサル・スタジオ・ジャパン',t:'08:30~',d:'익스프레스 8 구매 완료 · 닌텐도 월드 입장 11:40~12:40 · 11:40에 바로 입장하세요. 아래 일정을 누르면 내부 동선이 열립니다.'}]},
     {id:'r0301park',city:'osaka',who:'abc',label:'03.01 · USJ 내부',
-      legs:[['도보',0.85,'15~25'],['도보',0.25,'5~8'],['도보',0.1,'2~5'],['도보',0.2,'4~7'],['도보',1.2,'20~30'],['도보',0.15,'3~5'],['도보',1.1,'20~30']],
+      legs:[['도보',0.73,'15~25'],['도보',0.18,'4~8'],['도보',0.05,'2~5'],['도보',0.12,'3~6'],['도보',1,'20~30'],['도보',0.12,'3~5'],['도보',0.79,'15~25']],
       stops:[
         {p:'u_gate',n:'USJ 입구',ja:'ユニバーサル・スタジオ・ジャパン',t:'08:30 예정',d:'당일 개장 시간을 확인하세요. 오전에는 할리우드 쪽에서 자유롭게 둘러보고 10:55쯤 닌텐도 월드로 출발하세요.'},
         {p:'u_world',n:'슈퍼 닌텐도 월드 입장',ja:'スーパー・ニンテンドー・ワールド USJ',t:'11:40~12:40',d:'죠스 → 워터월드 방향으로 이동해 11:20까지 입구 근처에서 QR을 준비하세요. 마리오 카트도 11:40부터이므로 입장 즉시 쿠파 성으로 가세요.'},
@@ -1754,7 +1750,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
   function setActive(i,sticky,pan){
     if(rsticky && !sticky && i<0) return;
-    document.querySelectorAll('.park-plan button').forEach(function(btn,j){btn.classList.toggle('on',i===j);});
+    if(rmap && rmap.focusPark && sticky) rmap.focusPark(i,pan);
     if(ractive>-1){
       var li=document.querySelector('#rstops li[data-i="'+ractive+'"]'); if(li) li.classList.remove('on');
       var m=rmarks[ractive]; if(m){ var el=m.getElement(); if(el) el.classList.remove('on'); m.closeTooltip(); m.setZIndexOffset(0); }
@@ -1763,8 +1759,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if(i<0) return;
     var li2=document.querySelector('#rstops li[data-i="'+i+'"]'); if(li2) li2.classList.add('on');
     var m2=rmarks[i];
-    if(m2){ var el2=m2.getElement(); if(el2) el2.classList.add('on'); m2.setZIndexOffset(1000); m2.openTooltip();
-      if(rmap && pan){ if(!rmap.getBounds().contains(m2.getLatLng())) rmap.panTo(m2.getLatLng());
+    if(m2){ var el2=m2.getElement(); if(el2) el2.classList.add('on'); m2.setZIndexOffset(1000); if(!rmap.focusPark) m2.openTooltip();
+      if(rmap && pan && !rmap.focusPark){ if(!rmap.getBounds().contains(m2.getLatLng())) rmap.panTo(m2.getLatLng());
         var pt=rmap.latLngToContainerPoint(m2.getLatLng()); if(pt.y<150) rmap.panBy([0,pt.y-150]); } }
   }
   // Each leg stores mode, estimated km, minutes, adult yen fare, IC coverage and notes.
@@ -1787,21 +1783,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     }
     return '<div class="leg-info">'+html+(note?'<div class="leg-note">'+esc(note)+'</div>':'')+'</div>';
   }
-  function parkPlan(r){
-    var points=[[70,158,'입구'],[206,158,'월드 입장'],[70,55,'마리오 카트'],[200,55,'요시'],[330,55,'마인 카트'],[70,265,'루이즈 피자'],[200,337,'미니언'],[330,265,'히포그리프']];
-    $('rmap').innerHTML='<div class="park-plan"><svg viewBox="0 0 400 380" aria-hidden="true">'+
-      '<rect x="4" y="4" width="392" height="94" rx="20" fill="#dcefdc"/><ellipse cx="200" cy="264" rx="54" ry="34" fill="#d8edf6"/>'+
-      '<path d="M70 158H206L70 83V55H330V158H268 M206 181V211H70V265V337H330V265" fill="none" stroke="#00734f" stroke-width="3" stroke-dasharray="5 4"/>'+
-      '<g text-anchor="middle" font-size="12" font-weight="700" fill="#245a4a"><text x="200" y="21">슈퍼 닌텐도 월드</text><text x="291" y="147">← 출구 복귀</text><text x="140" y="204">애머티 경유</text><text x="112" y="325">→</text><text x="301" y="314">↑ 숲길</text><text x="200" y="268" fill="#336780">라군</text><text x="200" y="379">USJ · 도보 약도</text></g></svg>'+
-      points.map(function(pt,i){return '<button type="button" style="left:'+pt[0]/4+'%;top:'+pt[1]/3.8+'%" aria-label="'+esc(r.stops[i].n+' '+r.stops[i].t)+'">'+(i+1)+' '+pt[2]+'<small>'+r.stops[i].t.split(' ')[0]+'</small></button>';}).join('')+'</div>';
-    $('rmap-foot').innerHTML='<span>번호를 누르면 상세 일정이 보입니다. 약도는 방문 순서 기준이며 도보 예상 시간에 대기·탑승은 제외됩니다. 지정 시간은 입장 가능 구간입니다.</span>'+
+  // OpenStreetMap pedestrian paths, snapped to nearby public walkways. ODbL.
+  var parkPaths=[
+    [[34.666149,135.436017],[34.66616,135.435926],[34.666213,135.435841],[34.666229,135.435814],[34.666255,135.435616],[34.666278,135.435452],[34.666308,135.435222],[34.666339,135.434988],[34.666285,135.434978],[34.666347,135.434471],[34.666362,135.434344],[34.666362,135.434339],[34.666366,135.434312],[34.666403,135.434055],[34.66641,135.434003],[34.666408,135.433976],[34.666403,135.433951],[34.666391,135.433926],[34.666373,135.433895],[34.665843,135.433064],[34.66577,135.432988],[34.665764,135.432982],[34.665697,135.432914],[34.665675,135.432907],[34.665656,135.432911],[34.66564,135.432872],[34.665618,135.432832],[34.665619,135.432805],[34.665574,135.432774],[34.665591,135.432747],[34.665602,135.43273],[34.665612,135.432682],[34.665612,135.432656],[34.665607,135.432604],[34.665603,135.432564],[34.6656,135.432535],[34.665608,135.432502],[34.665624,135.432466],[34.665658,135.432408],[34.665675,135.432382],[34.665699,135.432346],[34.665722,135.432305],[34.665735,135.432281],[34.665745,135.43228],[34.665752,135.432276],[34.665762,135.432266],[34.665768,135.432253],[34.66577,135.432244],[34.665769,135.432231],[34.665777,135.432211],[34.665813,135.432194],[34.665824,135.43216],[34.665829,135.432136],[34.665848,135.432098],[34.665868,135.432064],[34.665886,135.432035],[34.665898,135.432024],[34.665939,135.43197],[34.665957,135.431954],[34.665919,135.431912],[34.665851,135.43186],[34.665756,135.431725],[34.665717,135.431664],[34.665686,135.431608],[34.665663,135.431567],[34.665633,135.431496],[34.665604,135.431378],[34.665577,135.431244],[34.665557,135.431114],[34.665558,135.431035],[34.665566,135.430975],[34.665641,135.430564],[34.665701,135.430352],[34.665757,135.430281],[34.665815,135.430235],[34.665868,135.430218],[34.665907,135.43021],[34.665919,135.430198],[34.665982,135.430218],[34.666048,135.43019],[34.666155,135.430146],[34.666277,135.430111],[34.666342,135.430103],[34.666435,135.430105],[34.666502,135.43015],[34.666561,135.430234],[34.666671,135.43036],[34.666733,135.430392]],
+    [[34.666733,135.430392],[34.666847,135.430374],[34.666919,135.43041],[34.666976,135.430451],[34.667046,135.430463],[34.66716,135.430474],[34.667252,135.430493],[34.667348,135.430479],[34.66743,135.430469],[34.667484,135.430485],[34.667574,135.430505],[34.667665,135.430468],[34.667674,135.430462],[34.66768,135.430399],[34.667692,135.43033],[34.667697,135.430295],[34.667687,135.430242],[34.667728,135.430198],[34.667759,135.430154],[34.667836,135.430098],[34.667856,135.430088],[34.667988,135.430025],[34.667955,135.429953],[34.667967,135.429875]],
+    [[34.667967,135.429875],[34.667955,135.429953],[34.667988,135.430025],[34.668038,135.430067],[34.668,135.430095],[34.667954,135.430115],[34.66798,135.430214],[34.667957,135.43028],[34.667952,135.430292],[34.667973,135.430306]],
+    [[34.667973,135.430306],[34.668001,135.430419],[34.668013,135.430434],[34.668055,135.430484],[34.668071,135.430505],[34.668088,135.430525],[34.668151,135.430535],[34.668187,135.430519],[34.668239,135.430535],[34.668333,135.430558],[34.668435,135.430593],[34.668536,135.430568],[34.668603,135.430585],[34.668674,135.430604],[34.668711,135.4306],[34.668882,135.430559],[34.668946,135.430566]],
+    [[34.668946,135.430566],[34.668882,135.430559],[34.668711,135.4306],[34.668674,135.430604],[34.668603,135.430585],[34.668536,135.430568],[34.668435,135.430593],[34.668333,135.430558],[34.668239,135.430535],[34.668187,135.430519],[34.668151,135.430535],[34.668088,135.430525],[34.668071,135.430505],[34.668055,135.430484],[34.668013,135.430434],[34.668001,135.430419],[34.667917,135.430449],[34.667878,135.430464],[34.667833,135.43048],[34.667778,135.430502],[34.667774,135.430478],[34.667819,135.43045],[34.667811,135.430393],[34.66775,135.430424],[34.667674,135.430462],[34.667665,135.430468],[34.667574,135.430505],[34.667484,135.430485],[34.66743,135.430469],[34.667348,135.430479],[34.667252,135.430493],[34.66716,135.430474],[34.667046,135.430463],[34.666976,135.430451],[34.666919,135.43041],[34.666847,135.430374],[34.666733,135.430392],[34.666671,135.43036],[34.666561,135.430234],[34.666502,135.43015],[34.666435,135.430105],[34.666342,135.430103],[34.666277,135.430111],[34.666155,135.430146],[34.666048,135.43019],[34.665982,135.430218],[34.665919,135.430198],[34.665907,135.43021],[34.665868,135.430218],[34.665815,135.430235],[34.665757,135.430281],[34.665701,135.430352],[34.665641,135.430564],[34.665566,135.430975],[34.665558,135.431035],[34.665557,135.431114],[34.665577,135.431244],[34.665604,135.431378],[34.665633,135.431496],[34.665663,135.431567],[34.665686,135.431608],[34.665717,135.431664],[34.665756,135.431725],[34.665851,135.43186],[34.665919,135.431912],[34.665957,135.431954],[34.665945,135.431924],[34.665942,135.431892],[34.665947,135.43186],[34.665959,135.431831],[34.665979,135.431809],[34.666003,135.431795],[34.665999,135.431759],[34.665998,135.431747],[34.666036,135.431747],[34.666078,135.431765],[34.666088,135.431751],[34.666051,135.431732],[34.666005,135.431731],[34.665999,135.431711],[34.666005,135.431731],[34.666051,135.431732],[34.666088,135.431751],[34.666078,135.431765],[34.666036,135.431747],[34.665998,135.431747],[34.665999,135.431759],[34.666003,135.431795],[34.665979,135.431809],[34.665959,135.431831],[34.665947,135.43186],[34.665942,135.431892],[34.665945,135.431924],[34.665957,135.431954],[34.665939,135.43197],[34.665898,135.432024],[34.665886,135.432035],[34.665868,135.432064],[34.665848,135.432098],[34.665829,135.432136],[34.665824,135.43216],[34.665813,135.432194],[34.665777,135.432211],[34.665769,135.432231],[34.66577,135.432244],[34.665768,135.432253],[34.665762,135.432266],[34.665752,135.432276],[34.665745,135.43228],[34.665735,135.432281],[34.665722,135.432305],[34.665699,135.432346],[34.665675,135.432382],[34.665658,135.432408],[34.665624,135.432466],[34.665608,135.432502],[34.6656,135.432535],[34.665603,135.432564],[34.665607,135.432604],[34.665612,135.432656],[34.665612,135.432682],[34.665602,135.43273],[34.665591,135.432747],[34.665574,135.432774],[34.665619,135.432805],[34.665618,135.432832],[34.66564,135.432872],[34.665656,135.432911],[34.665647,135.432912],[34.665626,135.432928],[34.665614,135.432954],[34.665614,135.432985],[34.665618,135.433029],[34.66563,135.433073],[34.665642,135.4331],[34.665643,135.433102],[34.665664,135.43315],[34.665638,135.433178],[34.66562,135.433206],[34.66561,135.43323],[34.665602,135.433263],[34.665558,135.433597],[34.665467,135.433579],[34.664858,135.433457],[34.664812,135.433444],[34.664792,135.433436],[34.664774,135.433422],[34.664763,135.43341],[34.664684,135.433298],[34.664466,135.432933],[34.664312,135.433098]],
+    [[34.664312,135.433098],[34.664358,135.432751],[34.664314,135.43268],[34.664114,135.43264],[34.664024,135.432622],[34.664001,135.432608],[34.663973,135.432528],[34.663924,135.432535],[34.663835,135.432521],[34.663827,135.43252],[34.663824,135.432481],[34.663786,135.432455],[34.663764,135.432436],[34.663678,135.432418]],
+    [[34.663678,135.432418],[34.663764,135.432436],[34.663786,135.432455],[34.663824,135.432481],[34.663827,135.43252],[34.663835,135.432521],[34.663924,135.432535],[34.663973,135.432528],[34.664001,135.432608],[34.664024,135.432622],[34.664114,135.43264],[34.664314,135.43268],[34.664358,135.432751],[34.664466,135.432933],[34.664684,135.433298],[34.664763,135.43341],[34.664774,135.433422],[34.664792,135.433436],[34.664812,135.433444],[34.664858,135.433457],[34.665467,135.433579],[34.665558,135.433597],[34.665602,135.433263],[34.66561,135.43323],[34.66562,135.433206],[34.665638,135.433178],[34.665664,135.43315],[34.665714,135.433113],[34.665843,135.433064],[34.666181,135.432744],[34.666278,135.432652],[34.666215,135.432484],[34.666184,135.432378],[34.666165,135.4323],[34.666228,135.432273],[34.666249,135.432263],[34.666254,135.432231],[34.666263,135.432201],[34.666278,135.432176],[34.6663,135.432157],[34.666325,135.432148],[34.666351,135.432149],[34.666375,135.432159],[34.666396,135.432178],[34.666426,135.432146],[34.666489,135.432078],[34.6666,135.431947],[34.666735,135.431872],[34.666858,135.431828],[34.666864,135.431826],[34.666881,135.431821],[34.666971,135.43181],[34.667099,135.431751],[34.667174,135.431646],[34.667227,135.431495],[34.667267,135.43133],[34.667287,135.43132],[34.667338,135.43133],[34.667357,135.431337],[34.667436,135.43134],[34.667526,135.43135],[34.667598,135.431363],[34.66774,135.431387],[34.667879,135.431476],[34.667937,135.43158],[34.667974,135.431725],[34.668206,135.43168],[34.668316,135.431741],[34.6684,135.431827],[34.668411,135.431881],[34.668407,135.431901],[34.668358,135.431943],[34.668278,135.431998],[34.66826,135.43203],[34.668267,135.432152],[34.668284,135.432161],[34.668314,135.432206],[34.668366,135.432214],[34.668414,135.432211],[34.668436,135.43219],[34.668464,135.432169]]
+  ];
+  function parkControls(){
+    $('rmap-foot').innerHTML='<button type="button" id="park-reset">전체 경로</button><span>일정을 누르면 해당 구간이 확대됩니다. 점선은 보행로를 따른 예상 경로입니다. 실제 출입구·일방통행은 현장 안내를 따르세요. 도보 시간은 대기·탑승 제외.</span>'+
       '<a target="_blank" rel="noopener" href="https://www.usj.co.jp/web/ja/jp/group/super-nintendo-world-entrance-map">닌텐도 월드 입구 안내 ↗</a>'+
       '<a target="_blank" rel="noopener" href="https://www.usj.co.jp/web/ja/jp/restaurants/louies-ny-pizza-parlor">루이즈 메뉴 ↗</a>'+
       '<a target="_blank" rel="noopener" href="https://www.usj.co.jp/web/en/us/restaurants/amity-landing-restaurant">애머티 메뉴 ↗</a>';
-    $('rmap').querySelectorAll('button').forEach(function(btn,i){
-      btn.onclick=function(){setActive(i,true);$('rstops').children[i].scrollIntoView({block:'nearest'});};
-    });
-    setActive(0,true);
   }
   function initRoute(city){
     if(rmap){ rmap.remove(); rmap=null; } rmarks=[]; ractive=-1; rsticky=false;
@@ -1824,7 +1820,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       var hint=lab[i]+' → '+lab[end]+' · '+label;
       var chip='<span class="leg-chip '+(walk?'walk':'ride')+'">'+esc(hint)+'</span>';
       var url='https://www.google.com/maps/dir/?api=1&origin='+from.join(',')+'&destination='+to.join(',')+'&travelmode='+(walk?'walking':'transit');
-      return {points:[from,to],walk:walk,chip:chip+details,html:park?chip+details:'<div class="leg-tools">'+chip+'<a target="_blank" rel="noopener" aria-label="'+esc(hint)+' 길찾기" href="'+esc(url)+'">길찾기 ↗</a></div>'+details};
+      return {points:park?parkPaths[i]:[from,to],walk:walk,chip:chip+details,html:park?chip+details:'<div class="leg-tools">'+chip+'<a target="_blank" rel="noopener" aria-label="'+esc(hint)+' 길찾기" href="'+esc(url)+'">길찾기 ↗</a></div>'+details};
     });
     $('rstops').innerHTML=r.stops.map(function(s,i){
       return '<li data-i="'+i+'"><span class="no">'+lab[i]+'</span><div>'+(i?legs[i-1].html:'')+'<b>'+esc(s.n)+'</b><span class="tm2">'+esc(s.t||'')+'</span>'+
@@ -1835,7 +1831,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       var i=+li.getAttribute('data-i');
       li.addEventListener('mouseenter',function(){ if(!park) setActive(i,false,true); });
       li.addEventListener('mouseleave',function(){ setActive(-1,false); });
-      li.addEventListener('click',function(e){ if(e.target.tagName==='A') return; setActive(i,true,true); });
+      li.addEventListener('click',function(e){ if(e.target.tagName==='A') return; setActive(i,true,true); if(park && $('rmap').getBoundingClientRect().bottom<160) wrap.scrollIntoView({block:'start'}); });
     });
     if(r.id==='r0301'){
       var usj=ROUTES.find(function(x){return x.id==='r0301park';});
@@ -1858,7 +1854,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           if($('rstops').scrollHeight>$('rstops').clientHeight){
             $('rstops').scrollTop=row.getBoundingClientRect().top-$('rstops').getBoundingClientRect().top;
             wrap.scrollIntoView({block:'start'});
-          } else row.scrollIntoView({block:'center'});
+          } else wrap.scrollIntoView({block:'start'});
         };
         box.appendChild(btn);
       });
@@ -1870,10 +1866,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       jump.onclick=function(e){e.preventDefault();routeSel.osaka=usj.id;initRoute('osaka');wrap.scrollIntoView({block:'start'});};
       $('rmap-foot').prepend(jump);
     }
-    if(park){parkPlan(r);return;}
+    if(park) parkControls();
     if(!window.L){ $('rmap').innerHTML='<p class="rmap-off">지도를 불러오지 못했습니다. 아래 순서와 구글 지도 링크를 보세요.</p>'; return; }
 
-    rmap=L.map('rmap',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+    rmap=L.map('rmap',{scrollWheelZoom:false,dragging:park||!L.Browser.mobile,zoomSnap:park?0.25:1,tap:false});
     var tok=++rtok;
     var noTile=function(){
       if(tok!==rtok || !rmap || document.querySelector('#rmap .leaflet-tile-loaded')) return;
@@ -1903,28 +1899,68 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         L.DomEvent.disableClickPropagation(v); $('rmap').appendChild(v);
       }
     };
-    var tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'});
+    var tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>'});
     tl.on('tileerror',function(){ setTimeout(noTile,600); });
     tl.on('tileload',function(){ var v=document.querySelector('#rmap .rmap-veil'); if(v) v.remove(); var n=$('rnote'); if(n) n.hidden=true; });
     tl.addTo(rmap); setTimeout(noTile,4000);
     var all=r.stops.map(function(s){ return P[s.p]; });
+    var trails=[];
     legs.forEach(function(leg,i){
       var style={color:leg.walk?'#00835c':'#1d5ee0',weight:4,opacity:.95,interactive:false};
       if(leg.walk) style.dashArray='5 7';
       if(i===r.stops.length-1) style.weight=3;
       L.polyline(leg.points,{color:'#fff',weight:style.weight+3,opacity:.85,interactive:false}).addTo(rmap);
-      L.polyline(leg.points,style).addTo(rmap);
+      trails.push(L.polyline(leg.points,style).addTo(rmap));
       L.polyline(leg.points,{weight:12,opacity:0}).bindTooltip(leg.chip,{sticky:true,className:'rtip',opacity:1}).addTo(rmap);
     });
     r.stops.forEach(function(s,i){
-      var m=L.marker(P[s.p],{icon:L.divIcon({className:'rpin',html:lab[i],iconSize:[28,28],iconAnchor:[14,14]}),keyboard:false});
+      var m=L.marker(P[s.p],{icon:L.divIcon({className:'rpin',html:lab[i],iconSize:[28,28],iconAnchor:[14,14]}),keyboard:park,title:park?s.n:''});
       m.bindTooltip((i?legs[i-1].chip:'')+'<b>'+lab[i]+'. '+esc(s.n)+'</b>'+(s.t?'<span class="tt">'+esc(s.t)+'</span>':'')+'<span>'+esc(s.d)+'</span>',{direction:'top',offset:[0,-14],className:'rtip',opacity:1});
-      m.on('mouseover',function(){ setActive(i,false); });
+      m.on('mouseover',function(){ if(!park) setActive(i,false); });
       m.on('mouseout',function(){ setActive(-1,false); });
-      m.on('click',function(){ setActive(i,true,true); });
+      m.on('click',function(){
+        setActive(i,true,true);
+        if(park){
+          var list=$('rstops'), row=list.children[i];
+          if(list.scrollHeight>list.clientHeight) list.scrollTop+=row.getBoundingClientRect().top-list.getBoundingClientRect().top;
+          m.openTooltip();
+        }
+      });
       m.addTo(rmap); rmarks.push(m);
     });
-    rmap.fitBounds(L.latLngBounds(all),{padding:[30,30],maxZoom:16});
+    if(!park){rmap.fitBounds(L.latLngBounds(all),{padding:[30,30],maxZoom:16});return;}
+    var map=rmap, pins=rmarks, bounds=L.latLngBounds(parkPaths.flat());
+    var guides=all.map(function(pt){return L.polyline([pt,pt],{color:'#274c49',weight:1.5,interactive:false}).addTo(map);});
+    function spacePins(){
+      var used=[];
+      all.forEach(function(pt,i){
+        var base=map.latLngToLayerPoint(pt), pos=base;
+        var offsets=[[0,0],[0,0],[-16,0],[17,0],[0,-16],[0,0],[-16,12],[18,0]];
+        if(i===2||i===3){
+          var gap=map.latLngToLayerPoint(all[2]).distanceTo(map.latLngToLayerPoint(all[3]));
+          if(gap<34) pos=base.add([i===2?-Math.ceil((34-gap)/2):Math.ceil((34-gap)/2),0]);
+        }
+        if(used.some(function(p){return p.distanceTo(pos)<31;})) pos=base.add(offsets[i]);
+        used.push(pos);
+        var ll=map.layerPointToLatLng(pos);
+        pins[i].setLatLng(ll);
+        guides[i].setLatLngs([pt,ll]);
+      });
+    }
+    map.focusPark=function(i){
+      trails.forEach(function(line,j){
+        var active=j===i-1;
+        line.setStyle({color:active?'#bd3555':'#00835c',weight:active?5:4,opacity:(i<=0||active)?0.96:0.52});
+      });
+      if(i>0){
+        trails[i-1].bringToFront();
+        map.fitBounds(trails[i-1].getBounds(),{padding:[42,52],maxZoom:19,animate:false});
+      }else map.fitBounds(bounds,{padding:[38,42],maxZoom:18,animate:false});
+      spacePins();
+    };
+    map.on('zoomend',spacePins);
+    $('park-reset').onclick=function(){setActive(-1,true);};
+    map.focusPark(-1);
   }
   function renderVideoMap(view){
     var box=$('vmap'); if(!box) return;
@@ -2008,6 +2044,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         }).join('')+'</div>';
       } else { sum=day.sum[view]; body=list(day.lanes[view]); who=view; }
     } else { sum=day.sum; body=list(day.items); }
+    if(day.d==='02-26') body+=`<details class="unawa" id="tomisen">
+      <summary><strong>저녁 후보 · 토미센 とみせん</strong><span>숙성회·초밥 · 전화 예약만 가능 · 미예약</span></summary>
+      <div class="unawa-body">
+        <b>2월 26일(금) 18:00 저녁 후보 · 3명</b>
+        <p>교토역 근처에서 숙성회와 초밥을 먹고 싶다면 추천해요. 만석일 수 있어 방문 전에 전화로 자리를 확인하세요.</p>
+        <dl><dt>예약 전화</dt><dd><a href="tel:+81753432477">075-343-2477</a> · 한국에서 +81 75-343-2477<br>온라인 예약 없음</dd>
+        <dt>영업시간</dt><dd>17:00~22:30 · 방문일 영업 여부는 전화로 확인</dd>
+        <dt>예상 비용</dt><dd>1인 ¥6,000~7,999</dd>
+        <dt>위치</dt><dd>교토역에서 약 473m<br>〒600-8232 京都府京都市下京区木津屋橋通油小路東入南町576-4-2</dd></dl>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=とみせん+京都市下京区南町576-4-2" target="_blank" rel="noopener">구글 지도 ↗</a> ·
+        <a href="https://tabelog.com/kyoto/A2601/A260101/26008725/" target="_blank" rel="noopener">타베로그 ↗</a>
+      </div></details>`;
     if(day.d==='02-25') body+=$('unawa').outerHTML.replace('id="unawa"','id="unawa-day"');
     return '<article class="day'+(isToday?' today':'')+'" id="'+idOf(day.d)+'">'+
       '<div class="day-date"><span class="dn">'+md[1]+'</span><span class="dm">'+md[0]+'월 · '+day.w+'</span><span class="di">'+(i+1)+'일차</span></div>'+
