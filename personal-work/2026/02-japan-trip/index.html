@@ -451,6 +451,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rtip .leg-chip{margin:4px 0;width:fit-content}
 .rmap-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border-top:1px solid var(--line)}
 .rmap{position:relative;z-index:0;isolation:isolate;min-height:400px;background:var(--soft)}
+.park-mode .leg-key{display:none}
+.park-mode .rmap{display:grid;place-items:center;background:#f5f9f6}
+.park-plan{position:relative;width:min(100%,420px);aspect-ratio:400/380}
+.park-plan svg{width:100%;height:100%;display:block}
+.park-plan button{position:absolute;transform:translate(-50%,-50%);width:31%;padding:6px 0;border:1px solid #b4d3c8;border-radius:10px;background:white;color:#163b35;font:700 clamp(11px,3vw,13px)/1.45 var(--font-ko);box-shadow:0 2px 4px #12483912;cursor:pointer}
+.park-plan button small{display:block;font-size:11px;color:#00734f}
+.park-plan button.on,.park-plan button:hover{background:#00694e;color:white}
+.park-plan button:is(.on,:hover) small{color:white}
+.park-plan button:nth-of-type(6):not(.on,:hover){background:#fff3d6;border-color:#edbd60}
 .rmap-off{margin:0;padding:24px;color:var(--ink-2)}
 .rstops{list-style:none;margin:0;padding:6px;max-height:400px;overflow:auto;border-left:1px solid var(--line)}
 .rstops li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px;border-radius:10px;cursor:pointer}
@@ -560,10 +569,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk-event time{font-size:11px;white-space:nowrap;opacity:.94}
 .weekly .wk-event.optional{background:white;color:var(--tone);border-style:dashed}
 .weekly .wk-event.short{display:block;white-space:nowrap;text-overflow:ellipsis;padding:0 3px;font-size:11px;line-height:15px}
-.weekly .wk-event.wk-pass{display:flex;flex-direction:row;align-items:center;gap:5px;padding:1px 4px;font-size:11px;line-height:12px}
+.weekly .wk-event.wk-pass{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:0 3px;font-size:11px;line-height:12px}
 .weekly .wk-pass time{font-size:10px;font-weight:600}
-.weekly .wk-pass.area{width:94px;flex-direction:column;justify-content:center;text-align:center;background:#7d244a;gap:3px}
-.weekly .wk-pass.ride{left:98px;width:calc(100% - 100px);flex-direction:column;justify-content:center;gap:0}
 .weekly .wk-pass span{display:block;overflow:visible}
 .wk-event:hover,.wk-event:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .wk-now{position:absolute;left:0;right:0;border-top:2px solid #df352b;pointer-events:none}
@@ -620,7 +627,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <div id="wk-scroll" tabindex="0" role="region" aria-label="시간별 주간 일정">
           <div id="wk-grid"></div>
         </div>
-        <dialog id="wk-info" aria-labelledby="wk-title"><form method="dialog"><button aria-label="닫기">×</button></form><strong id="wk-title"></strong><p></p><a>이날 일정 보기 →</a></dialog>
+        <dialog id="wk-info" aria-labelledby="wk-title"><form method="dialog"><button aria-label="닫기">×</button></form><strong id="wk-title"></strong><p></p><a>이날 일정 보기 →</a> <a hidden id="wk-park" href="#usj-map">USJ 내부 지도 →</a></dialog>
       </details>
       <details class="unawa" id="unawa">
         <summary><strong>쿄우나와 본점 · 예약 확인</strong><span>2.25 목 · 18:00 · 3명</span></summary>
@@ -658,8 +665,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <dl class="kv">
           <div><dt>날짜</dt><dd>교토를 먼저 가면서 오사카에 묵는 03.01(월)로 옮겼습니다. 숙소에서 약 35분이라 교토에서 가는 것(약 1시간)보다 편하고, 호호의 마지막 날 일정으로 좋습니다. 다만 한국은 삼일절 연휴(02.27~03.01) 마지막 날이라 한국인 관광객이 많을 수 있고, 일본은 평일입니다. 닌텐도 월드 확약권이 든 익스프레스를 사므로 붐벼도 핵심 놀이기구는 탈 수 있습니다.</dd></div>
           <div><dt>입장권</dt><dd>03.01 월 · USJ 1일권 구매 완료</dd></div>
-          <div><dt>익스프레스 8</dt><dd>구매 완료 · 첫 지정 시간은 11:40 미니언 블라스트입니다. <a href="#d0301">지정 시간 전체 보기</a></dd></div>
-          <div><dt>닌텐도 월드</dt><dd>입장 지정 시간 13:50~14:50 · 마리오 카트도 13:50부터이므로 미리 입구에 도착하세요. 14:50 마인 카트까지 구역 안에서 이동합니다.</dd></div>
+          <div><dt>익스프레스 8</dt><dd>구매 완료 · 첫 지정 시간은 11:40 닌텐도 월드 입장과 마리오 카트입니다. <a href="#d0301">지정 시간 전체 보기</a></dd></div>
+          <div><dt>닌텐도 월드</dt><dd>입장 지정 시간 11:40~12:40 · 마리오 카트도 11:40부터이므로 미리 입구에 도착하세요. 12:40 마인 카트까지 구역 안에서 이동합니다.</dd></div>
           <div><dt>개장 시간</dt><dd>2027년 3월 운영 시간은 아직 발표 전입니다. 보통 8:30~9:30 개장이라 시트의 08:30 입장은 그대로 두고, 발표되면 맞춥니다.</dd></div>
           <div><dt>가는 길</dt><dd>숙소(미마루 오사카 난바 스테이션 어넥스)에서 닛폰바시역(5번 출구)까지 걸어서 약 6분 → 한신 난바선 → 니시쿠조 환승 → JR 유메사키선 유니버설시티역. 전철 약 29분, 편도 약 ¥580(약 4,700원). 07:40에 나서면 08:30 입장에 맞습니다.</dd></div>
         </dl>
@@ -676,9 +683,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           </table>
         </div>
         <ul class="tips">
-          <li><b>13:50</b>닌텐도 월드 입장 후 마리오 카트로 바로 이동하세요.</li>
-          <li><b>14:20</b>요시 어드벤처, 14:50 마인 카트 매드니스 순서입니다.</li>
-          <li><b>15:20~15:50</b>플라이트 오브 더 히포그리프 쪽으로 이동할 시간입니다.</li>
+          <li><b>11:40</b>닌텐도 월드 입장 후 마리오 카트로 바로 이동하세요.</li>
+          <li><b>12:10</b>요시 어드벤처, 12:40 마인 카트 매드니스 순서입니다.</li>
+          <li><b>13:40 추천</b>루이즈 뉴욕 피자 팔러에서 점심을 먹고 미니언 파크로 이동하세요.</li>
+          <li><b>15:50</b>미니언 블라스트 → <b>18:30</b>플라이트 오브 더 히포그리프 · <a href="#usj-map">파크 내부 동선 보기</a></li>
 
         </ul>
 
@@ -1166,15 +1174,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       ['07:40','숙소 → 닛폰바시역 (걸어서 약 6분)','m'],
       ['','한신 난바선 → 니시쿠조 환승 → 유니버설시티역 (약 29분, 편도 약 ¥580·4,700원)','t',[["ic","긴테쓰닛폰바시 → 니시쿠조 → 유니버설시티","한신 직통 열차에서 JR로 환승 시 각각 태그"]]],
       ['08:30','USJ 입장 · 입장권과 익스프레스 8 구매 완료 (개장 시간 확인) · 한국 삼일절 연휴 마지막 날이라 붐빌 수 있음',''],
-      ['11:40','미니언 블라스트 · Illumination’s Villain-Con Minion Blast','pass',[],{end:'12:10'}],
-      ['12:10','점심·자유시간 및 닌텐도 월드 입구 이동 · 추천 일정 · 13:50 전에 입구 도착','t'],
-      ['13:50','닌텐도 월드 입장 · SUPER NINTENDO WORLD™ · 입장 후 바로 마리오 카트로 이동 · 표시된 시간은 입장 가능 시간입니다.','pass',[],{end:'14:50',slot:'area'}],
-      ['13:50','마리오 카트 · Mario Kart: Koopa’s Challenge™','pass',[],{end:'14:20',slot:'ride'}],
-      ['14:20','요시 어드벤처 · Yoshi’s Adventure™','pass',[],{end:'14:50',slot:'ride'}],
-      ['14:50','마인 카트 매드니스 · Mine Cart Madness™ · 동키콩 컨트리','pass',[],{end:'15:20'}],
-      ['15:20','히포그리프로 이동 · 해리 포터 구역 · 이동 여유 30분','m'],
-      ['15:50','플라이트 오브 더 히포그리프 · Flight of the Hippogriff™','pass',[],{end:'16:20'}],
-      ['16:20','USJ 자유시간 · 나머지 이용권은 티켓의 이용 조건 확인','r'],
+      ['11:20','닌텐도 월드 입구 근처 도착 목표 · QR 준비','m'],
+      ['11:40','마리오 카트 · 닌텐도 월드 입장 가능 시간 11:40~12:40 · 11:40 입장 후 바로 쿠파 성으로 이동 · Mario Kart: Koopa’s Challenge™','pass',[],{end:'12:10'}],
+      ['12:10','요시 어드벤처 · Yoshi’s Adventure™','pass',[],{end:'12:40'}],
+      ['12:40','마인 카트 매드니스 · Mine Cart Madness™ · 동키콩 컨트리','pass',[],{end:'13:10'}],
+      ['13:10','마인 카트 탑승 후 닌텐도 월드 출구 → 애머티 → 뉴욕 구역 이동','m'],
+      ['13:40','루이즈 뉴욕 피자 팔러 점심 추천 · 휴점 시 애머티 랜딩 레스토랑','t'],
+      ['14:40','뉴욕 구역 자유시간 · 15:30까지 미니언 파크로 이동','r'],
+      ['15:50','미니언 블라스트 · Illumination’s Villain-Con Minion Blast','pass',[],{end:'16:20'}],
+      ['16:20','탑승 후 자유시간 · 나머지 이용권은 티켓 조건 확인','r'],
+      ['17:45','애머티 쪽 해리 포터 숲길로 이동 · 18:15 히포그리프 도착 목표','m'],
+      ['18:30','플라이트 오브 더 히포그리프 · Flight of the Hippogriff™','pass',[],{end:'19:00'}],
+      ['19:00','탑승 후 자유시간 · 폐장 시간 확인','r'],
       ['20:00','같은 길로 숙소 복귀 (약 35분) · 다음 날 이동이 있으니 짐 미리 싸 두기','s',[["ic","유니버설시티 → 니시쿠조 → 긴테쓰닛폰바시","JR에서 한신·긴테쓰로 환승"]]]]},
     {d:'03-02',w:'화',city:'osaka',who:'abc',split:true,
       sum:{all:'강슛돌·이힝구는 오사카에 더 머물고, 호호는 먼저 귀국',ab:'숙소 정리 뒤 오사카에서 여유 있게',c:'난바에서 라피트로 간사이공항 (13:05 출발)'},
@@ -1245,7 +1256,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     {st:'done',who:'abc',title:'02.25 쿄우나와 본점 저녁 예약 완료 · 18:00 · 3명',body:'좌석만 예약 · 확인 메일 발송됨 · 15분 지각 시 취소',link:'unawa',linkText:'예약 확인'},
     {st:'todo',who:'ab',title:'오사카(03.02부터)·히로시마·마쓰야마 숙소 정하기 · 2명',body:'03.02부터는 강슛돌·이힝구 둘입니다. 오사카 2박은 미마루를 연장할 수 있는지 먼저 확인합니다. 마쓰야마는 온천 있는 숙소로 잡습니다.',
       list:[['오사카 난바 근처 (미마루 연장 또는 새 숙소)','03.02 → 03.04 · 2박 · 2명','ab'],['히로시마역 근처','03.04 → 03.07 · 3박 · 2명','ab'],['도고온천 근처','03.07 → 03.10 · 3박 · 2명 · 온천','ab']]},
-    {st:'done',who:'abc',title:'03.01 USJ 입장권 · 익스프레스 8 구매 완료',body:'11:40 미니언 블라스트 · 13:50 닌텐도 월드 입장 및 마리오 카트 · 마지막 지정 시간 15:50~16:20',link:'d0301',linkText:'시간표 보기'},
+    {st:'done',who:'abc',title:'03.01 USJ 입장권 · 익스프레스 8 구매 완료',body:'11:40 닌텐도 월드 입장 및 마리오 카트 · 15:50 미니언 블라스트 · 18:30~19:00 히포그리프',link:'d0301',linkText:'시간표 보기'},
     {st:'todo',who:'abc',title:'ICOCA 1인 1장 · 하루카 표 준비',body:'02.25 간사이공항역 JR 발매기에서 ICOCA를 2,000엔(약 1.6만원, 보증금 500엔·약 4,100원 포함)에 사고, 하루카는 외국인 할인 승차권(약 ¥2,700·2.2만원)을 따로 삽니다. 교토 시버스·지하철과 JR 일반열차부터 ICOCA를 씁니다. 신칸센·쾌속선 등은 구간별 승차권 안내를 확인하세요. 02.28은 오사카 메트로 1일권(주말 620엔, 약 5,100원)이 더 쌉니다.',link:'budget',linkText:'교통카드 정리'},
     {st:'todo',who:'abc',title:'02.28 저녁 스시후미야 예약 · 18:00 · 3명',body:'노다한신역 바로 앞 鮨文也(카운터 8석)입니다. 18:00에 다 같이 시작하는 오마카세 20품 코스 하나만 있고 1인 ¥11,000(약 9.0만원, 세금·봉사료 포함), 약 3시간입니다. 잇큐·PayPay 그루메에서 인터넷으로 예약하고, 고베 나다구의 같은 이름 가게와 헷갈리지 않게 주소가 오사카 후쿠시마구 노다인지 확인합니다. 전날부터 취소하면 50%, 당일 100%입니다. 휴무가 부정기라 날짜가 열리는지 먼저 봅니다.',link:'d0228'},
     {st:'todo',who:'abc',title:'선택 일정 고르기',
@@ -1514,6 +1525,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     o_kaniyoshi:[34.66862,135.49986], o_ebisubashi:[34.66907,135.50130], o_nipponbashi_st:[34.66830,135.50620], o_castle:[34.68718,135.52540],
     o_hankyu_umeda:[34.70542,135.49837], o_cupnoodle:[34.81811,135.42668], o_lucua:[34.70290,135.49570], o_nagai:[34.61235,135.52396],
     o_osaka_st:[34.70190,135.49443], o_skybldg:[34.70529,135.49053], o_nishikujo:[34.68227,135.46631], o_ucity:[34.66782,135.43857],
+    u_gate:[34.6662,135.436], u_blast:[34.663662,135.431996], u_pizza:[34.664206,135.433063],
+    u_world:[34.66675,135.4305], u_mario:[34.668043,135.42986], u_yoshi:[34.668045,135.430173],
+    u_mine:[34.668977,135.43041], u_hippo:[34.668413,135.431884],
     o_usj:[34.66564,135.43245], o_asahi:[34.76405,135.52205], o_nankai_namba:[34.66470,135.50150], o_kix:[34.43470,135.24400],
     b_sannomiya:[34.69366,135.19543], b_kazamidori:[34.70139,135.18951], b_anpanman:[34.67843,135.18486], b_meriken:[34.68331,135.18932],
     b_dinner:[34.69300,135.19250],
@@ -1569,12 +1583,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'o_grandfront',n:'그랜드 프론트 오사카',ja:'グランフロント大阪',t:'16:00',d:'다니마치선 히가시우메다에서 걸어서 약 10분 · 쇼핑·카페 · 바로 옆 LUCUA에 치이카와 파크 스토어'},
       {p:'o_skybldg',n:'우메다 스카이빌딩 공중정원',ja:'梅田スカイビル 空中庭園展望台',t:'16:40',d:'그랜드 프론트에서 걸어서 약 10분 · ¥2,000~2,400(약 1.6만~2.0만원) · 해 지기 전 낮 전망'},
       {p:'o_fumiya',n:'스시후미야 (오마카세 저녁)',ja:'鮨文也 野田阪神',t:'18:00',d:'택시 약 10분 또는 걸어서 약 25분 · 20품 1인 ¥11,000(약 9.0만원) · 18:00에 다 같이 시작 · 노다한신역 바로 앞'}]},
-    {id:'r0301',legs:[["도보",0.7,"6~10"],["긴테쓰·한신",4.7,"10~15",400],["JR 유메사키선",3.2,"5~10",180],["도보",0.6,"5~10"],["JR + 한신·긴테쓰 + 도보",9.2,"35~45",580]],city:'osaka',who:'abc',label:'03.01 월 · USJ',back:0,backNote:'20:00 무렵 같은 길로 숙소',stops:[
+    {id:'r0301',legs:[["도보",0.7,"6~10"],["긴테쓰·한신",4.7,"10~15",400],["JR 유메사키선",3.2,"5~10",180],["도보",0.6,"5~10"],["JR + 한신·긴테쓰 + 도보",9.2,"35~45",580]],city:'osaka',who:'abc',label:'03.01 · USJ 왕복',back:0,backNote:'20:00 무렵 같은 길로 숙소',stops:[
       {p:'o_hotel',n:'숙소',ja:'MIMARU大阪 難波STATION ANNEX',t:'07:40',d:'닛폰바시역 5번 출구까지 걸어서 약 6분'},
       {p:'o_nipponbashi_st',n:'닛폰바시역',ja:'日本橋駅 大阪',t:'07:45',d:'한신 난바선으로 니시쿠조'},
       {p:'o_nishikujo',n:'니시쿠조역',ja:'西九条駅',t:'08:00',d:'JR 유메사키선으로 갈아타기'},
       {p:'o_ucity',n:'유니버설시티역',ja:'ユニバーサルシティ駅',t:'08:15',d:'전철 약 29분 · 편도 약 ¥580(약 4,700원)'},
-      {p:'o_usj',n:'유니버설 스튜디오 재팬',ja:'ユニバーサル・スタジオ・ジャパン',t:'08:30~',d:'익스프레스 8 구매 완료 · 13:50 닌텐도 월드 입장 후 마리오 카트'}]},
+      {p:'o_usj',n:'유니버설 스튜디오 재팬',ja:'ユニバーサル・スタジオ・ジャパン',t:'08:30~',d:'익스프레스 8 구매 완료 · 11:40 닌텐도 월드 입장 후 마리오 카트'}]},
+    {id:'r0301park',city:'osaka',who:'abc',label:'03.01 · USJ 내부',
+      legs:[['도보',0.85,'15~25'],['도보',0.25,'5~8'],['도보',0.1,'2~5'],['도보',0.2,'4~7'],['도보',1.2,'20~30'],['도보',0.15,'3~5'],['도보',1.1,'20~30']],
+      stops:[
+        {p:'u_gate',n:'USJ 입구',ja:'ユニバーサル・スタジオ・ジャパン',t:'08:30 예정',d:'당일 개장 시간을 확인하세요. 오전에는 할리우드 쪽에서 자유롭게 둘러보고 10:55쯤 닌텐도 월드로 출발하세요.'},
+        {p:'u_world',n:'슈퍼 닌텐도 월드 입장',ja:'スーパー・ニンテンドー・ワールド USJ',t:'11:40~12:40',d:'죠스 → 워터월드 방향으로 이동해 11:20까지 입구 근처에서 QR을 준비하세요. 마리오 카트도 11:40부터이므로 입장 즉시 쿠파 성으로 가세요.'},
+        {p:'u_mario',n:'마리오 카트',ja:'マリオカート ～クッパの挑戦状～ USJ',t:'11:40~12:10',d:'쿠파 성에서 12:10 전에 익스프레스 입구로 들어가세요. 탑승 후 아래층 요시 어드벤처로 이동하세요.'},
+        {p:'u_yoshi',n:'요시 어드벤처',ja:'ヨッシー・アドベンチャー USJ',t:'12:10~12:40',d:'이용 후 동키콩 컨트리 표지를 따라 이동하세요. 기념품 쇼핑은 미루고 다음 지정 시간을 우선하세요.'},
+        {p:'u_mine',n:'마인 카트 매드니스',ja:'ドンキーコングのクレイジー・トロッコ USJ',t:'12:40~13:10',d:'12:40부터 이용하세요. 탑승 후 닌텐도 월드 출구로 돌아와 애머티를 거쳐 뉴욕 구역으로 이동하세요.'},
+        {p:'u_pizza',n:'루이즈 뉴욕 피자 팔러',ja:"Louie’s N.Y. Pizza Parlor USJ",t:'13:40~14:40 추천',d:'피자에 감자튀김과 음료가 나오는 세트 추천. 새우 또는 콰트로 치즈·꿀 피자를 골라 보세요. 출발 전에 영업 여부를 확인하고 휴점이면 도중에 죠스 근처 애머티 랜딩 레스토랑으로 이동해 식사하세요.'},
+        {p:'u_blast',n:'미니언 블라스트',ja:'ミニオン・ハチャメチャ・ミッション ～大悪党への道～ USJ',t:'15:50~16:20',d:'뉴욕 구역에서 쉬다가 15:30까지 미니언 파크로 이동하세요. Villain-Con Minion Blast 표지를 확인하세요.'},
+        {p:'u_hippo',n:'플라이트 오브 더 히포그리프',ja:'フライト・オブ・ザ・ヒッポグリフ USJ',t:'18:30~19:00',d:'미니언 탑승 후 자유시간. 17:45쯤 출발해 애머티에서 해리 포터 숲길로 들어가세요. 호그스미드를 지나 18:15까지 해그리드의 오두막 근처에 도착하는 일정입니다.'}
+      ]},
     {id:'r0302c',legs:[["도보",0.6,"5~10"],["라피트 + 무료 셔틀",46,"50~65",1490,"기본 운임만","지정석 특급권 포함 예상액 · 셔틀 무료"]],city:'osaka',who:'c',label:'03.02 화 · 호호 귀국',stops:[
       {p:'o_hotel',n:'숙소',ja:'MIMARU大阪 難波STATION ANNEX',t:'09:30',d:'체크아웃 · 난카이 난바역까지 걸어서 약 5분'},
       {p:'o_nankai_namba',n:'난카이 난바역',ja:'なんば駅 南海',t:'10:00',d:'라피트 약 34~39분 · 약 ¥1,490(약 1.2만원)'},
@@ -1702,6 +1728,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
   function setActive(i,sticky,pan){
     if(rsticky && !sticky && i<0) return;
+    document.querySelectorAll('.park-plan button').forEach(function(btn,j){btn.classList.toggle('on',i===j);});
     if(ractive>-1){
       var li=document.querySelector('#rstops li[data-i="'+ractive+'"]'); if(li) li.classList.remove('on');
       var m=rmarks[ractive]; if(m){ var el=m.getElement(); if(el) el.classList.remove('on'); m.closeTooltip(); m.setZIndexOffset(0); }
@@ -1734,6 +1761,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     }
     return '<div class="leg-info">'+html+(note?'<div class="leg-note">'+esc(note)+'</div>':'')+'</div>';
   }
+  function parkPlan(r){
+    var points=[[70,158,'입구'],[206,158,'월드 입장'],[70,55,'마리오 카트'],[200,55,'요시'],[330,55,'마인 카트'],[70,265,'루이즈 피자'],[200,337,'미니언'],[330,265,'히포그리프']];
+    $('rmap').innerHTML='<div class="park-plan"><svg viewBox="0 0 400 380" aria-hidden="true">'+
+      '<rect x="4" y="4" width="392" height="94" rx="20" fill="#dcefdc"/><ellipse cx="200" cy="264" rx="54" ry="34" fill="#d8edf6"/>'+
+      '<path d="M70 158H206L70 83V55H330V158H268 M206 181V211H70V265V337H330V265" fill="none" stroke="#00734f" stroke-width="3" stroke-dasharray="5 4"/>'+
+      '<g text-anchor="middle" font-size="12" font-weight="700" fill="#245a4a"><text x="200" y="21">슈퍼 닌텐도 월드</text><text x="291" y="147">← 출구 복귀</text><text x="140" y="204">애머티 경유</text><text x="112" y="325">→</text><text x="301" y="314">↑ 숲길</text><text x="200" y="268" fill="#336780">라군</text><text x="200" y="379">USJ · 도보 약도</text></g></svg>'+
+      points.map(function(pt,i){return '<button type="button" style="left:'+pt[0]/4+'%;top:'+pt[1]/3.8+'%" aria-label="'+esc(r.stops[i].n+' '+r.stops[i].t)+'">'+(i+1)+' '+pt[2]+'<small>'+r.stops[i].t.split(' ')[0]+'</small></button>';}).join('')+'</div>';
+    $('rmap-foot').innerHTML='<span>번호를 누르면 상세 일정이 보입니다. 약도는 방문 순서 기준이며 도보 예상 시간에 대기·탑승은 제외됩니다. 지정 시간은 입장 가능 구간입니다.</span>'+
+      '<a target="_blank" rel="noopener" href="https://www.usj.co.jp/web/ja/jp/group/super-nintendo-world-entrance-map">닌텐도 월드 입구 안내 ↗</a>'+
+      '<a target="_blank" rel="noopener" href="https://www.usj.co.jp/web/ja/jp/restaurants/louies-ny-pizza-parlor">루이즈 메뉴 ↗</a>'+
+      '<a target="_blank" rel="noopener" href="https://www.usj.co.jp/web/en/us/restaurants/amity-landing-restaurant">애머티 메뉴 ↗</a>';
+    $('rmap').querySelectorAll('button').forEach(function(btn,i){
+      btn.onclick=function(){setActive(i,true);$('rstops').children[i].scrollIntoView({block:'nearest'});};
+    });
+    setActive(0,true);
+  }
   function initRoute(city){
     if(rmap){ rmap.remove(); rmap=null; } rmarks=[]; ractive=-1; rsticky=false;
     var wrap=$('rmap-wrap'); if(!wrap) return;
@@ -1741,6 +1784,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     wrap.querySelectorAll('.rday').forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-route')===r.id)); });
     var pb=wrap.querySelector('.rday[aria-pressed="true"]'), rd=wrap.querySelector('.rdays');
     if(pb && rd && rd.scrollWidth>rd.clientWidth){ rd.scrollLeft+=pb.getBoundingClientRect().left-rd.getBoundingClientRect().left-8; }
+    var park=r.id==='r0301park';
+    wrap.classList.toggle('park-mode',park);
+    $('rmap').innerHTML='';
+    $('rstops').scrollTop=0;
     var lab=stopLabels(r);
     var legs=r.legs.map(function(data,i){
       var label=data[0];
@@ -1751,7 +1798,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       var hint=lab[i]+' → '+lab[end]+' · '+label;
       var chip='<span class="leg-chip '+(walk?'walk':'ride')+'">'+esc(hint)+'</span>';
       var url='https://www.google.com/maps/dir/?api=1&origin='+from.join(',')+'&destination='+to.join(',')+'&travelmode='+(walk?'walking':'transit');
-      return {points:[from,to],walk:walk,chip:chip+details,html:'<div class="leg-tools">'+chip+'<a target="_blank" rel="noopener" aria-label="'+esc(hint)+' 길찾기" href="'+esc(url)+'">길찾기 ↗</a></div>'+details};
+      return {points:[from,to],walk:walk,chip:chip+details,html:park?chip+details:'<div class="leg-tools">'+chip+'<a target="_blank" rel="noopener" aria-label="'+esc(hint)+' 길찾기" href="'+esc(url)+'">길찾기 ↗</a></div>'+details};
     });
     $('rstops').innerHTML=r.stops.map(function(s,i){
       return '<li data-i="'+i+'"><span class="no">'+lab[i]+'</span><div>'+(i?legs[i-1].html:'')+'<b>'+esc(s.n)+'</b><span class="tm2">'+esc(s.t||'')+'</span>'+
@@ -1764,6 +1811,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       li.addEventListener('mouseleave',function(){ setActive(-1,false); });
       li.addEventListener('click',function(e){ if(e.target.tagName==='A') return; setActive(i,true,true); });
     });
+    if(park){parkPlan(r);return;}
     if(!window.L){ $('rmap').innerHTML='<p class="rmap-off">지도를 불러오지 못했습니다. 아래 순서와 구글 지도 링크를 보세요.</p>'; return; }
 
     rmap=L.map('rmap',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
@@ -1887,7 +1935,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function mapBtn(day,view){
     var key=idOf(day.d).slice(1);
     var r=ROUTES.filter(function(x){ return x.city===page && x.id.slice(1,5)===key && sees(x.who,view); })[0];
-    return r?'<button type="button" class="maplink" data-route="'+r.id+'">지도</button>':'';
+    return r?'<button type="button" class="maplink" data-route="'+r.id+'">지도</button>'+(key==='0301'?'<button type="button" class="maplink" data-route="r0301park">USJ 내부</button>':''):'';
   }
   function dayHTML(day,i,view){
     var md=day.d.split('-').map(Number);
@@ -1950,7 +1998,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
   function route(keepScroll){
     var h=(location.hash||'').slice(1); target='';
-    if(h==='usj-week' && (!keepScroll || !weekly.open)){
+    if(h==='usj-map'){ page='osaka'; target='rmap-wrap'; routeSel.osaka='r0301park'; }
+    else if(h==='usj-week' && (!keepScroll || !weekly.open)){
       page='overview'; target='weekly'; week=0; weekly.open=true; renderWeek();
       requestAnimationFrame(function(){
         var col=$('wk-03-01'), first=col.querySelector('.wk-pass');
@@ -2031,6 +2080,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       var pass=it[4],clock=it[0]+(pass?'–'+pass.end:'');
       if(pass) duration=minutes(pass.end)-start;
       var title=it[1].split(/ · |[（(]/)[0].replace(/^선택: /,'').trim();
+      if(pass && title==='플라이트 오브 더 히포그리프') title='히포그리프';
       var label=md(day)+' '+day.w+' · '+clock+' · '+type+(who?' · '+who:'');
       var detail=(pass?'익스프레스 8 · 지정 시간 '+clock+'\n':'')+it[1]+items.slice(i+1,j).map(function(x){return '\n\n'+x.filter(function(_,n){return n<2;}).filter(Boolean).join(' · ');}).join('');
       var b=document.createElement('button');
@@ -2043,7 +2093,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       b.style.cssText='--tone:'+tones[type]+';top:calc('+top+'px - var(--wk-origin));height:'+(bottom-top-2)+'px';
       b.style.setProperty('--lines',Math.max(1,Math.floor((bottom-top-26)/16)));
       if(pass){
-        b.className='wk-event wk-pass '+(pass.slot||'');
+        b.className='wk-event wk-pass';
         b.dataset.end=pass.end;
       }
       b.innerHTML='<time>'+clock+'</time> <span>'+esc(title)+'</span>';
@@ -2055,6 +2105,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         $('wk-title').textContent=label;
         info.querySelector('p').textContent=detail;
         info.querySelector('a').href='#'+idOf(day.d);
+        $('wk-park').hidden=day.d!=='03-01';
         info.showModal();
       };
       lane.appendChild(b);
@@ -2090,7 +2141,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     wkEnd=Math.ceil(wkEnd/30)*30;
     grid.style.setProperty('--wk-origin',origin+'px');
     grid.style.setProperty('--wk-height',(wkEnd-origin)+'px');
-    grid.style.gridTemplateColumns='52px '+days.map(function(d){return d.items&&d.items.some(function(it){return it[4];})?'minmax(244px,1.8fr)':d.split&&view==='all'?'minmax(188px,1.5fr)':'minmax(121px,1fr)';}).join(' ');
+    grid.style.gridTemplateColumns='52px '+days.map(function(d){return d.split&&view==='all'?'minmax(188px,1.5fr)':'minmax(121px,1fr)';}).join(' ');
     grid.innerHTML='<div class="wk-head">시간</div>'+days.map(function(d){
       var city=cityOf(d,view);
       return '<a class="wk-head'+(iso(d)===today?' current':'')+'" style="--city:var(--'+city+')" href="#'+idOf(d.d)+'">'+md(d)+' '+d.w+'<small>'+(d.split&&view==='all'?'<span class="wk-split"><span>강슛돌·이힝구</span><span>호호 귀국</span></span>':CITY[city].ko)+'</small></a>';
@@ -2099,7 +2150,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     updateClock();
   }
   $('wk-key').innerHTML=Object.keys(tones).map(function(k){return '<span style="--tone:'+tones[k]+'">'+k+'</span>';}).join('');
-  info.querySelector('a').onclick=function(){info.close();};
+  $('wk-park').onclick=info.querySelector('a').onclick=function(){info.close();};
   weekly.ontoggle=function(){weekly.querySelector('summary span').textContent=weekly.open?'접기':'펼치기';};
   $('wk-weeks').onclick=function(e){
     if(!e.target.hasAttribute('data-week')) return;
