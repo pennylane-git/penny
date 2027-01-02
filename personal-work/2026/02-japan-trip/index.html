@@ -560,6 +560,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk-event time{font-size:11px;white-space:nowrap;opacity:.94}
 .weekly .wk-event.optional{background:white;color:var(--tone);border-style:dashed}
 .weekly .wk-event.short{display:block;white-space:nowrap;text-overflow:ellipsis;padding:0 3px;font-size:11px;line-height:15px}
+.weekly .wk-event.wk-pass{display:flex;flex-direction:row;align-items:center;gap:5px;padding:1px 4px;font-size:11px;line-height:12px}
+.weekly .wk-pass time{font-size:10px;font-weight:600}
+.weekly .wk-pass.area{width:94px;flex-direction:column;justify-content:center;text-align:center;background:#7d244a;gap:3px}
+.weekly .wk-pass.ride{left:98px;width:calc(100% - 100px);flex-direction:column;justify-content:center;gap:0}
+.weekly .wk-pass span{display:block;overflow:visible}
 .wk-event:hover,.wk-event:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .wk-now{position:absolute;left:0;right:0;border-top:2px solid #df352b;pointer-events:none}
 #wk-info{color:var(--ink);border:0;border-radius:16px;padding:22px;width:min(90vw,420px);margin:auto;box-shadow:0 16px 70px #17203333}
@@ -652,9 +657,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <p class="pick">날짜 <b>03.01 월</b> · 오사카에 묵는 날 · 호호의 마지막 날</p>
         <dl class="kv">
           <div><dt>날짜</dt><dd>교토를 먼저 가면서 오사카에 묵는 03.01(월)로 옮겼습니다. 숙소에서 약 35분이라 교토에서 가는 것(약 1시간)보다 편하고, 호호의 마지막 날 일정으로 좋습니다. 다만 한국은 삼일절 연휴(02.27~03.01) 마지막 날이라 한국인 관광객이 많을 수 있고, 일본은 평일입니다. 닌텐도 월드 확약권이 든 익스프레스를 사므로 붐벼도 핵심 놀이기구는 탈 수 있습니다.</dd></div>
-          <div><dt>1일권</dt><dd>날짜 지정권이라 3월 1일로 삽니다. <b>판매 시작 예상: 2026년 12월 29일(화) 정오</b>. 근거가 두 가지입니다. ① 입장 62일 전 정오에 열리고 토·일·공휴일이면 다음 영업일: 12.29(화) 정오. ② 입장 60일 전 0시: 12.31(목) 0시. USJ 공식 발표에서도 9.1 입장분이 7.1(62일 전)에 판매를 시작해 ①이 맞을 가능성이 큽니다. 연말이라 하루 이틀 달라질 수 있으니 12.28(월)부터 공식 웹 티켓 스토어를 확인하세요. 일본과 한국은 시간이 같습니다. 처음엔 그날의 가장 싼 가격으로 열리고 팔리면서 오를 수 있어, 열리면 바로 사는 게 가장 쌉니다.</dd></div>
-          <div><dt>익스프레스</dt><dd><b>익스프레스 4 · 닌텐도 월드 입장 확약권 포함 세트</b>로 확정했습니다. 같은 4라도 확약권이 없는 세트가 있으니 상품 설명에 확약권 포함(エリア入場確約券付き)이 있는지 꼭 확인하세요. 놀이기구 줄을 짧게 서는 추가권이라 1일권과 따로 사야 하고, 방문 약 2개월 전(2026년 12월 말쯤) 판매가 열립니다. 환불·날짜 변경이 안 됩니다.</dd></div>
-          <div><dt>닌텐도 월드</dt><dd>확약권이 포함된 익스프레스를 사므로 당일 앱에서 정리권을 받지 않아도 됩니다. 확약권에는 입장 시간이 정해져 있어 그 시간에 맞춰 들어갑니다. 동키콩 컨트리도 함께 들어갈 수 있는지는 상품 설명에서 확인하세요.</dd></div>
+          <div><dt>입장권</dt><dd>03.01 월 · USJ 1일권 구매 완료</dd></div>
+          <div><dt>익스프레스 8</dt><dd>구매 완료 · 첫 지정 시간은 11:40 미니언 블라스트입니다. <a href="#d0301">지정 시간 전체 보기</a></dd></div>
+          <div><dt>닌텐도 월드</dt><dd>입장 지정 시간 13:50~14:50 · 마리오 카트도 13:50부터이므로 미리 입구에 도착하세요. 14:50 마인 카트까지 구역 안에서 이동합니다.</dd></div>
           <div><dt>개장 시간</dt><dd>2027년 3월 운영 시간은 아직 발표 전입니다. 보통 8:30~9:30 개장이라 시트의 08:30 입장은 그대로 두고, 발표되면 맞춥니다.</dd></div>
           <div><dt>가는 길</dt><dd>숙소(미마루 오사카 난바 스테이션 어넥스)에서 닛폰바시역(5번 출구)까지 걸어서 약 6분 → 한신 난바선 → 니시쿠조 환승 → JR 유메사키선 유니버설시티역. 전철 약 29분, 편도 약 ¥580(약 4,700원). 07:40에 나서면 08:30 입장에 맞습니다.</dd></div>
         </dl>
@@ -665,18 +670,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <thead><tr><th scope="col">티켓</th><th scope="col">1인</th><th scope="col">3명</th></tr></thead>
             <tbody>
               <tr><td><b>1일권 (스튜디오 패스)</b><small>입장에 꼭 필요</small></td><td>¥8,400~¥11,900<small>약 6.9만~9.7만원</small></td><td>¥25,200~¥35,700<small>약 20.6만~29.2만원</small></td></tr>
-              <tr><td><b>익스프레스 4</b><small>놀이기구 4개 + 닌텐도 월드 입장 확약 · 1일권과 별도</small></td><td>약 ¥6,800~¥19,000<small>약 5.6만~15.6만원</small></td><td>약 ¥20,400~¥57,000<small>약 16.7만~46.7만원</small></td></tr>
+              <tr><td><b>익스프레스 8</b><small>닌텐도 월드 입장 포함</small></td><td colspan="2">구매 완료 · 결제 금액 미입력</td></tr>
               <tr><td><b>닌텐도 월드 입장</b><small>확약권이 든 익스프레스로 · 앱 정리권 필요 없음</small></td><td>익스프레스에 포함</td><td>익스프레스에 포함</td></tr>
             </tbody>
           </table>
         </div>
         <ul class="tips">
-          <li><b>일찍 사기</b>판매가 열린 뒤 값이 오를 수 있고, 이미 산 가격은 그대로입니다.</li>
-          <li><b>판매처 비교</b>공식 사이트와 클룩·KKday 같은 공인 판매처를 같은 날짜·같은 상품으로 비교하세요. 할인 쿠폰은 시기마다 달라 이번 검색으로는 확인하지 못했습니다.</li>
-          <li><b>익스프레스 고르기</b>세트마다 들어 있는 놀이기구가 다릅니다. 익스프레스 4 중 상품명에 닌텐도 월드 입장 확약이 적힌 세트를 고르세요.</li>
-          <li><b>안 사도 되는 것</b>하루 일정이라 1.5일권(¥13,600~, 약 11.1만원~)과 2일권(¥16,000~, 약 13.1만원~)은 필요 없습니다.</li>
+          <li><b>13:50</b>닌텐도 월드 입장 후 마리오 카트로 바로 이동하세요.</li>
+          <li><b>14:20</b>요시 어드벤처, 14:50 마인 카트 매드니스 순서입니다.</li>
+          <li><b>15:20~15:50</b>플라이트 오브 더 히포그리프 쪽으로 이동할 시간입니다.</li>
+
         </ul>
-        <p class="src">익스프레스 가격은 자료마다 차이가 큽니다. 가격과 판매 일정은 <a href="https://www.usj.co.jp/web/ko/kr" target="_blank" rel="noopener">USJ 공식 사이트</a>(한국어)에서 최종 확인하세요.</p>
+
       </article>
 
       <article class="panel wide">
@@ -898,8 +903,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <tr><td><b>숙소 · 교토역 근처 2박</b><small>02.25 → 02.27 · 이비스 스타일 교토 스테이션 예약 완료 · 트윈 187,231원(환불 불가) + 호호 더블 130,566원 · 1인은 셋으로 나눈 평균</small></td><td class="num">약 ¥12,900</td><td class="num">10.6만원</td><td class="num">31.8만원</td></tr>
             <tr><td><b>숙소 · 오사카 난바 3박</b><small>02.27 → 03.02 · 미마루 어넥스 예약 완료(예약번호 1803254069) · 3박 ¥87,532(약 71.6만원) · 02.18 결제 예정</small></td><td class="num">약 ¥29,200</td><td class="num">23.9만원</td><td class="num">71.6만원</td></tr>
             <tr><td><b>숙박세 · 교토 2박 + 오사카 3박</b><small>아고다 가격에 없으면 체크인 때 따로 냄 · 교토 1인 1박 강슛돌·이힝구 ¥200(약 1,600원), 호호 ¥400(약 3,300원) · 오사카 ¥200(약 1,600원)</small></td><td class="num">약 ¥1,000~¥1,400</td><td class="num">0.8만~1.1만원</td><td class="num">2.8만원</td></tr>
-            <tr><td><b>USJ 1일권</b><small>03.01 월 · 2026년 가격 기준 · 12.29(화) 판매 예상</small></td><td class="num">¥8,400~¥11,900</td><td class="num">6.9만~9.7만원</td><td class="num">20.6만~29.2만원</td></tr>
-            <tr><td><b>익스프레스 4</b><small>닌텐도 월드 입장 확약권 포함 세트로 확정 · 12월 말 판매</small></td><td class="num">약 ¥6,800~¥19,000</td><td class="num">5.6만~15.6만원</td><td class="num">16.7만~46.7만원</td></tr>
+            <tr><td><b>USJ 1일권</b><small>구매 완료 · 기존 예상가</small></td><td class="num">¥8,400~¥11,900</td><td class="num">6.9만~9.7만원</td><td class="num">20.6만~29.2만원</td></tr>
+            <tr><td><b>익스프레스 8</b><small>구매 완료 · 결제액 미반영, 금액은 기존 4종 예산</small></td><td class="num">약 ¥6,800~¥19,000</td><td class="num">5.6만~15.6만원</td><td class="num">16.7만~46.7만원</td></tr>
             <tr><td><b>02.25 하루카</b><small>간사이공항 → 교토역 · 외국인 할인 편도 · 2026.11 이후 가격</small></td><td class="num">약 ¥2,700</td><td class="num">2.2만원</td><td class="num">6.6만원</td></tr>
             <tr><td><b>03.01 USJ 왕복</b><small>닛폰바시 ↔ 유니버설시티 · 편도 약 ¥580(약 4,700원)</small></td><td class="num">약 ¥1,160</td><td class="num">0.9만원</td><td class="num">2.8만원</td></tr>
             <tr><td><b>교토 시내 교통</b><small>02.25 JR 이나리 왕복 + 지하철 시조 왕복 · 02.26 시버스 고조자카 + 지하철 시조 → 교토 · 02.27 JR 아라시야마 왕복</small></td><td class="num">약 ¥1,670</td><td class="num">1.4만원</td><td class="num">4.1만원</td></tr>
@@ -917,7 +922,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             <tr><td><b>02.28 저녁 스시후미야 오마카세</b><small>20품 코스 하나 · 세금·봉사료 포함 · 음료 별도</small></td><td class="num">¥11,000</td><td class="num">9.0만원</td><td class="num">27.0만원</td></tr>
             <tr><td><b>02.25 돈카츠 카츠다 교토역앞점 점심</b><small>돈카츠 정식 3인 · 약 ¥5,910</small></td><td class="num">약 ¥1,970</td><td class="num">1.6만원</td><td class="num">4.8만원</td></tr>
             <tr><td><b>02.25 쿄우나와 본점 저녁</b><small>3명 · 좌석 예약 완료 · 현장 주문 예상액, 음료 별도</small></td><td class="num">¥5,610</td><td class="num">4.6만원</td><td class="num">13.8만원</td></tr>
-            <tr class="sum"><td>합계 (익스프레스 4·돈카츠·장어·스시 포함)</td><td class="num">약 ¥90,200~¥112,000</td><td class="num">73.8만~91.7만원</td><td class="num">226.2만~265.7만원</td></tr>
+            <tr class="sum"><td>합계 (USJ는 기존 예상가 · 익스프레스 8 실결제액 미반영)</td><td class="num">약 ¥90,200~¥112,000</td><td class="num">73.8만~91.7만원</td><td class="num">226.2만~265.7만원</td></tr>
             </tbody>
         </table>
       </div>
@@ -1092,7 +1097,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script>
 (function(){
   var START='2027-02-25', END='2027-03-10';
-  var TAG={f:'항공',m:'이동',s:'숙소',o:'선택',x:'택1',r:'자유',t:'제안'};
+  var TAG={pass:'지정 시간',f:'항공',m:'이동',s:'숙소',o:'선택',x:'택1',r:'자유',t:'제안'};
 
   var CITY={
     kyoto:{ko:'교토',jp:'京都',ro:'Kyoto',stay:'교토역 하치조 출구 바로 앞',pref:'이비스 스타일 교토 스테이션 · 트윈·더블 두 방',booked:true,seen:'again',nights:2,range:'02.25 → 02.27',via:'하루카 약 75~80분 (간사이공항 → 교토역)',prev:'간사이공항',next:'오사카',who:'abc'},
@@ -1162,8 +1167,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     {d:'03-01',w:'월',city:'osaka',who:'abc',sum:'유니버설 스튜디오 재팬 · 호호의 마지막 날',items:[
       ['07:40','숙소 → 닛폰바시역 (걸어서 약 6분)','m'],
       ['','한신 난바선 → 니시쿠조 환승 → 유니버설시티역 (약 29분, 편도 약 ¥580·4,700원)','t',[["ic","긴테쓰닛폰바시 → 니시쿠조 → 유니버설시티","한신 직통 열차에서 JR로 환승 시 각각 태그"]]],
-      ['08:30','USJ 입장 (개장 시간 확인) · 한국 삼일절 연휴 마지막 날이라 붐빌 수 있음',''],
-      ['입장 후','익스프레스 확약권에 적힌 시간에 닌텐도 월드 입장','t'],
+      ['08:30','USJ 입장 · 입장권과 익스프레스 8 구매 완료 (개장 시간 확인) · 한국 삼일절 연휴 마지막 날이라 붐빌 수 있음',''],
+      ['11:40','미니언 블라스트 · Illumination’s Villain-Con Minion Blast','pass',[],{end:'12:10'}],
+      ['12:10','점심·자유시간 및 닌텐도 월드 입구 이동 · 추천 일정 · 13:50 전에 입구 도착','t'],
+      ['13:50','닌텐도 월드 입장 · SUPER NINTENDO WORLD™ · 입장 후 바로 마리오 카트로 이동 · 표시된 시간은 입장 가능 시간입니다.','pass',[],{end:'14:50',slot:'area'}],
+      ['13:50','마리오 카트 · Mario Kart: Koopa’s Challenge™','pass',[],{end:'14:20',slot:'ride'}],
+      ['14:20','요시 어드벤처 · Yoshi’s Adventure™','pass',[],{end:'14:50',slot:'ride'}],
+      ['14:50','마인 카트 매드니스 · Mine Cart Madness™ · 동키콩 컨트리','pass',[],{end:'15:20'}],
+      ['15:20','히포그리프로 이동 · 해리 포터 구역 · 이동 여유 30분','m'],
+      ['15:50','플라이트 오브 더 히포그리프 · Flight of the Hippogriff™','pass',[],{end:'16:20'}],
+      ['16:20','USJ 자유시간 · 나머지 이용권은 티켓의 이용 조건 확인','r'],
       ['20:00','같은 길로 숙소 복귀 (약 35분) · 다음 날 이동이 있으니 짐 미리 싸 두기','s',[["ic","유니버설시티 → 니시쿠조 → 긴테쓰닛폰바시","JR에서 한신·긴테쓰로 환승"]]]]},
     {d:'03-02',w:'화',city:'kobe',cityC:'osaka',who:'abc',split:true,
       sum:{all:'강슛돌·이힝구는 고베로, 호호는 먼저 귀국',ab:'고베 이동, 기타노 이진칸, 호빵맨 뮤지엄·하버랜드 야경',c:'난바에서 라피트로 간사이공항 (13:05 출발)'},
@@ -1235,8 +1248,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     {st:'done',who:'abc',title:'02.25 쿄우나와 본점 저녁 예약 완료 · 18:00 · 3명',body:'좌석만 예약 · 확인 메일 발송됨 · 15분 지각 시 취소',link:'unawa',linkText:'예약 확인'},
     {st:'todo',who:'ab',title:'고베·히로시마·마쓰야마 숙소 정하기 · 2명',body:'03.02부터는 강슛돌·이힝구 둘입니다. 마쓰야마는 온천 있는 숙소로 잡습니다.',
       list:[['산노미야 근처','03.02 → 03.04 · 2박 · 2명','ab'],['히로시마역 근처','03.04 → 03.07 · 3박 · 2명','ab'],['도고온천 근처','03.07 → 03.10 · 3박 · 2명 · 온천','ab']]},
-    {st:'todo',who:'abc',title:'USJ 1일권 3장 사기 (03.01 월) · 12.29(화) 판매 예상',body:'3월 1일분은 입장 62일 전인 12.29(화) 정오에 열릴 가능성이 가장 높습니다(60일 전 0시라는 안내로는 12.31 목). 연말이라 하루 이틀 달라질 수 있어 12.28(월)부터 공식 웹 티켓 스토어를 확인합니다. 처음엔 그날의 가장 싼 가격으로 열리고 팔리면서 오를 수 있어 열리면 바로 삽니다. 03.01은 한국 삼일절 연휴 마지막 날이라 붐빌 수 있습니다. 3명이면 2026년 가격 기준 약 ¥25,200~¥35,700(약 20.6만~29.2만원)이고, 오사카 숙소에서 약 35분 걸립니다.',link:'osaka',linkText:'USJ 정리'},
-    {st:'todo',who:'abc',title:'익스프레스 4 사기 (닌텐도 월드 확약권 포함) · 12월 말 판매',body:'익스프레스 4 중 닌텐도 월드 입장 확약권이 포함된 세트로 확정했습니다. 같은 4라도 확약권이 없는 세트가 있으니 상품 설명을 꼭 확인합니다. 확약권이 있으면 당일 앱 정리권은 필요 없습니다. 3월 1일분은 약 2개월 전인 12월 말쯤 판매가 열리고, 환불·날짜 변경이 안 됩니다. 1인 약 ¥6,800~¥19,000(약 5.6만~15.6만원), 확약권 포함 세트는 위쪽 가격일 수 있습니다.',link:'budget',linkText:'예산 보기'},
+    {st:'done',who:'abc',title:'03.01 USJ 입장권 · 익스프레스 8 구매 완료',body:'11:40 미니언 블라스트 · 13:50 닌텐도 월드 입장 및 마리오 카트 · 마지막 지정 시간 15:50~16:20',link:'d0301',linkText:'시간표 보기'},
     {st:'todo',who:'abc',title:'ICOCA 1인 1장 · 하루카 표 준비',body:'02.25 간사이공항역 JR 발매기에서 ICOCA를 2,000엔(약 1.6만원, 보증금 500엔·약 4,100원 포함)에 사고, 하루카는 외국인 할인 승차권(약 ¥2,700·2.2만원)을 따로 삽니다. 교토 시버스·지하철과 JR 일반열차부터 ICOCA를 씁니다. 신칸센·쾌속선 등은 구간별 승차권 안내를 확인하세요. 02.28은 오사카 메트로 1일권(주말 620엔, 약 5,100원)이 더 쌉니다.',link:'budget',linkText:'교통카드 정리'},
     {st:'todo',who:'abc',title:'02.28 저녁 스시후미야 예약 · 18:00 · 3명',body:'노다한신역 바로 앞 鮨文也(카운터 8석)입니다. 18:00에 다 같이 시작하는 오마카세 20품 코스 하나만 있고 1인 ¥11,000(약 9.0만원, 세금·봉사료 포함), 약 3시간입니다. 잇큐·PayPay 그루메에서 인터넷으로 예약하고, 고베 나다구의 같은 이름 가게와 헷갈리지 않게 주소가 오사카 후쿠시마구 노다인지 확인합니다. 전날부터 취소하면 50%, 당일 100%입니다. 휴무가 부정기라 날짜가 열리는지 먼저 봅니다.',link:'d0228'},
     {st:'todo',who:'abc',title:'선택 일정 고르기',
@@ -1565,7 +1577,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'o_nipponbashi_st',n:'닛폰바시역',ja:'日本橋駅 大阪',t:'07:45',d:'한신 난바선으로 니시쿠조'},
       {p:'o_nishikujo',n:'니시쿠조역',ja:'西九条駅',t:'08:00',d:'JR 유메사키선으로 갈아타기'},
       {p:'o_ucity',n:'유니버설시티역',ja:'ユニバーサルシティ駅',t:'08:15',d:'전철 약 29분 · 편도 약 ¥580(약 4,700원)'},
-      {p:'o_usj',n:'유니버설 스튜디오 재팬',ja:'ユニバーサル・スタジオ・ジャパン',t:'08:30~',d:'익스프레스 4 · 닌텐도 월드는 확약권에 적힌 시간에 입장'}]},
+      {p:'o_usj',n:'유니버설 스튜디오 재팬',ja:'ユニバーサル・スタジオ・ジャパン',t:'08:30~',d:'익스프레스 8 구매 완료 · 13:50 닌텐도 월드 입장 후 마리오 카트'}]},
     {id:'r0302c',legs:[["도보",0.6,"5~10"],["라피트 + 무료 셔틀",46,"50~65",1490,"기본 운임만","지정석 특급권 포함 예상액 · 셔틀 무료"]],city:'osaka',who:'c',label:'03.02 화 · 호호 귀국',stops:[
       {p:'o_hotel',n:'숙소',ja:'MIMARU大阪 難波STATION ANNEX',t:'09:30',d:'체크아웃 · 난카이 난바역까지 걸어서 약 5분'},
       {p:'o_nankai_namba',n:'난카이 난바역',ja:'なんば駅 南海',t:'10:00',d:'라피트 약 34~39분 · 약 ¥1,490(약 1.2만원)'},
@@ -1862,7 +1874,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     return '<ol class="tl">'+items.map(function(it){
       var k=it[2];
       return '<li class="it'+(k?' k-'+k:'')+'"><span class="tm">'+esc(it[0])+'</span>'+
-        '<span class="tx">'+(k==='f'?plane('ic'):'')+esc(it[1])+fareHTML(it)+'</span>'+
+        '<span class="tx">'+(k==='f'?plane('ic'):'')+(it[4]?'종료 '+it[4].end+' · ':'')+esc(it[1])+fareHTML(it)+'</span>'+
         (TAG[k]?'<span class="tag t-'+k+'">'+TAG[k]+'</span>':'<span></span>')+'</li>';
     }).join('')+'</ol>';
   }
@@ -1941,13 +1953,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       el.hidden=!(t===page || (t==='city' && !!CITY[page]));
     });
     renderTabs(view); renderPlan(view); renderVideoMap(view);
-    if(keepScroll) return;
+    if(keepScroll || target==='weekly') return;
     var el=target && document.getElementById(target);
     if(el) el.scrollIntoView({block:'start'}); else window.scrollTo(0,0);
   }
   function route(keepScroll){
     var h=(location.hash||'').slice(1); target='';
-    if(/^unawa(?:-[A-Z0-9]{6}S5NH)?$/.test(h)){
+    if(h==='usj-week' && (!keepScroll || !weekly.open)){
+      page='overview'; target='weekly'; week=0; weekly.open=true; renderWeek();
+      requestAnimationFrame(function(){
+        var col=$('wk-03-01'), first=col.querySelector('.wk-pass');
+        viewport.scrollLeft+=col.getBoundingClientRect().left-viewport.getBoundingClientRect().left-58;
+        viewport.scrollTop=first.offsetTop-16;
+        viewport.scrollIntoView({block:'center',behavior:'instant'});
+      });
+    } else if(/^unawa(?:-[A-Z0-9]{6}S5NH)?$/.test(h)){
       if(h.length>5){
         history.replaceState(null,'',location.pathname+location.search+'#unawa');
       }
@@ -1987,6 +2007,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   var tones={'관광':'#225ec3','식사':'#137554','이동':'#a94e09','항공':'#7346ae','쇼핑':'#876000','티켓·예약':'#b63750','숙소·휴식':'#556479'};
   function kind(item){
     var t=item[1], k=item[2];
+    if(k==='pass') return '티켓·예약';
     if(k==='f') return '항공';
     if(k==='m'||/공항 도착|노을 보고 복귀|라피트 →|터미널 도착/.test(t)) return '이동';
     if(/^(USJ 입장|팀랩|스시후미야)/.test(t)) return '티켓·예약';
@@ -2016,19 +2037,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       var type=kind(it), optional=['o','t','x','r'].includes(it[2]);
       var duration=next===null?(type==='이동'?35:type==='항공'?(/도착/.test(it[1])?30:90):60):next-start;
       if(next===null && /약 (\d+)분/.test(it[1])) duration=Number(it[1].match(/약 (\d+)분/)[1]);
+      var pass=it[4],clock=it[0]+(pass?'–'+pass.end:'');
+      if(pass) duration=minutes(pass.end)-start;
       var title=it[1].split(/ · |[（(]/)[0].replace(/^선택: /,'').trim();
-      var label=md(day)+' '+day.w+' · '+it[0]+' · '+type+(who?' · '+who:'');
-      var detail=it[1]+items.slice(i+1,j).map(function(x){return '\n\n'+x.filter(function(_,n){return n<2;}).filter(Boolean).join(' · ');}).join('');
+      var label=md(day)+' '+day.w+' · '+clock+' · '+type+(who?' · '+who:'');
+      var detail=(pass?'익스프레스 8 · 지정 시간 '+clock+'\n':'')+it[1]+items.slice(i+1,j).map(function(x){return '\n\n'+x.filter(function(_,n){return n<2;}).filter(Boolean).join(' · ');}).join('');
       var b=document.createElement('button');
       // Give short transfers one readable line and leave room before the next card.
-      var top=Math.max(wkPosition(start),bottom);
+      var top=pass?start:Math.max(wkPosition(start),bottom);
       bottom=Math.max(top+20,start+duration<=morning?morning:start+duration);
       wkStart=Math.min(wkStart,Math.floor(start/60)*60);
       wkEnd=Math.max(wkEnd,bottom);
       b.type='button'; b.className='wk-event'+(optional?' optional':'')+(bottom-top<44?' short':'');
       b.style.cssText='--tone:'+tones[type]+';top:calc('+top+'px - var(--wk-origin));height:'+(bottom-top-2)+'px';
       b.style.setProperty('--lines',Math.max(1,Math.floor((bottom-top-26)/16)));
-      b.innerHTML='<time>'+it[0]+'</time> <span>'+esc(title)+'</span>';
+      if(pass){
+        b.className='wk-event wk-pass '+(pass.slot||'');
+        b.dataset.end=pass.end;
+      }
+      b.innerHTML='<time>'+clock+'</time> <span>'+esc(title)+'</span>';
       items.slice(i,j).forEach(function(x){
         (x[3]||[]).forEach(function(f){detail+='\n\n'+fareLabels[f[0]]+' · '+f[1]+'\n'+f[2];});
       });
@@ -2072,7 +2099,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     wkEnd=Math.ceil(wkEnd/30)*30;
     grid.style.setProperty('--wk-origin',origin+'px');
     grid.style.setProperty('--wk-height',(wkEnd-origin)+'px');
-    grid.style.gridTemplateColumns='52px '+days.map(function(d){return d.split&&view==='all'?'minmax(188px,1.5fr)':'minmax(121px,1fr)';}).join(' ');
+    grid.style.gridTemplateColumns='52px '+days.map(function(d){return d.items&&d.items.some(function(it){return it[4];})?'minmax(244px,1.8fr)':d.split&&view==='all'?'minmax(188px,1.5fr)':'minmax(121px,1fr)';}).join(' ');
     grid.innerHTML='<div class="wk-head">시간</div>'+days.map(function(d){
       var city=cityOf(d,view);
       return '<a class="wk-head'+(iso(d)===today?' current':'')+'" style="--city:var(--'+city+')" href="#'+idOf(d.d)+'">'+md(d)+' '+d.w+'<small>'+(d.split&&view==='all'?'<span class="wk-split"><span>강슛돌·이힝구</span><span>호호 귀국</span></span>':CITY[city].ko)+'</small></a>';
@@ -2112,7 +2139,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     });
   });
   render(true);
-  if(target){
+  if(target && target!=='weekly'){
     var goTarget=function(){ var el=document.getElementById(target); if(el) el.scrollIntoView({block:'start',behavior:'instant'}); };
     if(document.readyState==='complete') goTarget(); else window.addEventListener('load',goTarget);
   }
@@ -2131,7 +2158,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   (function(){
     var BASE=818.51, rateEl=$('fx-rate'), yenEl=$('fx-yen'), out=$('fx-out'), tbl=$('fx-tbl');
     if(!rateEl) return;
-    var ROWS=[['1인 예산 합계',236332/3,288172/3,93615.5,130566],['3명 예산 합계',237512,285812,317797,317797],['USJ 1일권',8400,11900],['익스프레스 4',6800,19000],['1만 엔',10000]];
+    var ROWS=[['1인 예산 합계',236332/3,288172/3,93615.5,130566],['3명 예산 합계',237512,285812,317797,317797],['USJ 1일권',8400,11900],['기존 4종 예산 · 8종 결제액 미반영',6800,19000],['1만 엔',10000]];
     try{ var saved=parseFloat(localStorage.getItem('jp-trip-fx-20270102')); if(saved>0) rateEl.value=saved; }catch(e){}
     function won(y,r){ var w=y*r/100; return w>=10000 ? (Math.round(w/1000)/10).toFixed(1)+'만원' : (Math.round(w/100)*100).toLocaleString('ko-KR')+'원'; }
     function yen(y){ return '¥'+Math.round(y).toLocaleString('ja-JP'); }
