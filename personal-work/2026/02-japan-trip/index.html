@@ -429,6 +429,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rday{flex:none;appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font:600 13px/1.2 var(--font-ko);color:var(--ink-2);cursor:pointer}
 .rday:hover{border-color:var(--ink-3)}
 .rday[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.leg-key{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:0 16px 10px;color:var(--ink-2);font-size:12px}
+.leg-key span{font-weight:600;white-space:nowrap}
+.leg-key span:before{display:inline-block;content:'';width:22px;vertical-align:middle;margin-right:6px;border-top:3px solid currentColor}
+.leg-key .walk:before{border-top-style:dashed}
+.leg-key small{font-size:11.5px}
+.leg-key .ride,.leg-chip.ride{color:#164db6}
+.leg-key .walk,.leg-chip.walk{color:#00734f}
+.leg-tools{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:4px}
+.leg-chip{display:inline-block;border-radius:5px;font:600 11.5px/1.45 var(--font-ko);padding:2px 6px}
+.leg-chip.ride{background:#e5eeff}
+.leg-chip.walk{background:#dbf6eb}
+.rstops .leg-tools a{font-size:11.5px;margin:0}
+.rtip .leg-chip{margin:4px 0;width:fit-content}
 .rmap-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);border-top:1px solid var(--line)}
 .rmap{position:relative;z-index:0;isolation:isolate;min-height:400px;background:var(--soft)}
 .rmap-off{margin:0;padding:24px;color:var(--ink-2)}
@@ -1450,13 +1463,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   };
   var RIMG={"r0225":[[34.950919,135.729716],[34.999025,135.814174],14,[[34.96119,135.746968],[34.988759,135.796922]]],"r0226":[[34.971446,135.729186],[35.019539,135.813644],14,[[34.981713,135.746438],[35.009276,135.796392]]],"r0227am":[[34.953163,135.630488],[35.049343,135.799402],13,[[34.973702,135.664992],[35.028823,135.764898]]],"r0227":[[34.594802,135.424023],[34.691401,135.592937],13,[[34.615431,135.458527],[34.670792,135.558433]]],"r0228":[[34.645473,135.307125],[34.838441,135.644955],12,[[34.6867,135.376133],[34.79729,135.575947]]],"r0301":[[34.623834,135.384983],[34.720399,135.553897],13,[[34.644455,135.419487],[34.699797,135.519393]]],"r0302c":[[34.162049,134.699556],[34.935711,136.050874],10,[[34.327791,134.975587],[34.771177,135.774843]]],"r0302":[[34.665771,135.147916],[34.714044,135.232374],14,[[34.676077,135.165168],[34.703742,135.215122]]],"r0304":[[34.37044,132.421761],[34.418884,132.506219],14,[[34.380782,132.439013],[34.408546,132.488967]]],"r0305":[[34.151668,132.05143],[34.539446,132.72709],11,[[34.23459,132.189446],[34.456825,132.589074]]],"r0307":[[33.321113,131.270502],[34.876687,133.973138],9,[[33.655546,131.822565],[34.547055,133.421075]]],"r0308":[[33.820992,132.733846],[33.869752,132.818304],14,[[33.831402,132.751098],[33.859346,132.801052]]],"r0309":[[33.310263,132.012246],[34.091723,133.363564],10,[[33.477662,132.288277],[33.925517,133.087533]]],"r0310":[[33.790909,132.659408],[33.888435,132.828322],13,[[33.811735,132.693912],[33.867627,132.793818]]],"v1":[[34.642724,135.460261],[34.69101,135.544719],14,[[34.653033,135.477513],[34.680706,135.527467]]],"v2":[[34.646642,135.425828],[34.743181,135.594742],13,[[34.667258,135.460332],[34.722585,135.560238]]],"v2n":[[34.685967,135.475516],[34.710101,135.517744],15,[[34.691119,135.484142],[34.70495,135.509118]]],"v3":[[34.636375,135.488641],[34.660523,135.530869],15,[[34.64153,135.497267],[34.65537,135.522243]]],"v5":[[34.909614,135.558425],[35.101964,135.896255],12,[[34.950709,135.627433],[35.060945,135.827247]]],"v6":[[34.64214,135.104148],[34.738684,135.273062],13,[[34.662757,135.138652],[34.718086,135.238558]]],"v7":[[34.662164,135.798501],[34.710439,135.882959],14,[[34.672471,135.815753],[34.700137,135.865707]]],"v7h":[[34.821422,134.670466],[34.845516,134.712694],15,[[34.826566,134.679092],[34.840374,134.704068]]]}; // 캡처 지도: [남서, 북동, 캡처 줌, 확대용(줌+1) 범위] · maps/아이디.jpg, maps/아이디-z.jpg
   var ROUTES=[
-    {id:'r0225',city:'kyoto',who:'abc',label:'02.25 목 · 후시미이나리',stops:[
+    {id:'r0225',legs:["JR 나라선","도보","도보","도보 하산 + JR 나라선"],city:'kyoto',who:'abc',label:'02.25 목 · 후시미이나리',stops:[
       {p:'k_hotel',n:'숙소 · 이비스 스타일 교토 스테이션',ja:'イビススタイルズ京都ステーション',t:'12:30',d:'교토역 하치조 출구 바로 앞 · 짐 맡기고 15:00 체크인 · 점심은 역 아반티·포르타'},
       {p:'k_inari_st',n:'JR 이나리역',ja:'稲荷駅',t:'16:00',d:'교토역에서 JR 나라선 두 정거장(약 5분) · 편도 약 ¥150(약 1,200원)'},
       {p:'k_inari',n:'후시미이나리 신사',ja:'伏見稲荷大社',t:'16:10',d:'주홍 도리이가 이어지는 센본도리이 · 입장 무료'},
       {p:'k_yotsu',n:'요쓰쓰지 전망대',ja:'四ツ辻 伏見稲荷',t:'17:00 무렵',d:'해 질 무렵 교토 시내가 보이는 중턱 · 여기까지만 오르고 어두워지기 전에 내려오기'},
       {p:'k_station',n:'교토역 저녁',ja:'京都駅',t:'18:00',d:'라멘코지(교토역 빌딩 10층)·포르타 지하상가 · 새벽부터 움직인 날이라 일찍 쉬기'}]},
-    {id:'r0226',city:'kyoto',who:'abc',label:'02.26 금 · 기요미즈데라·기온',stops:[
+    {id:'r0226',legs:["시버스 206번","도보","도보","도보","도보","도보","도보","도보","지하철 가라스마선 + 도보"],city:'kyoto',who:'abc',label:'02.26 금 · 기요미즈데라·기온',stops:[
       {p:'k_hotel',n:'숙소',ja:'イビススタイルズ京都ステーション',t:'09:00',d:'역 북쪽 버스 정류장까지 걸어서 약 10분 · 3명이면 택시도 방법'},
       {p:'k_gojozaka',n:'고조자카 정류장',ja:'五条坂',t:'09:15',d:'시버스 206번 약 15분, ¥230(약 1,900원) · 여기서 오르막 약 10분'},
       {p:'k_kiyomizu',n:'기요미즈데라',ja:'清水寺',t:'09:30',d:'나무 무대에서 내려다보는 교토 · ¥500(약 4,100원) · 금요일이라 주말보다 한산'},
@@ -1467,13 +1480,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'k_shinkyogoku',n:'데라마치·신쿄고쿠 상점가',ja:'新京極',t:'14:30',d:'지붕 있는 상점가 · 기념품·잡화'},
       {p:'k_shijo_st',n:'지하철 시조역',ja:'四条駅 京都市営地下鉄',t:'15:30',d:'가라스마선으로 교토역, 약 ¥220(약 1,800원) · 숙소에서 쉬기'},
       {p:'k_tower',n:'교토타워 야경',ja:'京都タワー',t:'18:00',d:'교토역 앞 · 역 주변에서 저녁 먹고 야경'}]},
-    {id:'r0227am',city:'kyoto',who:'abc',label:'02.27 토 오전 · 아라시야마',back:1,backNote:'12:15 역으로 돌아가 교토역 → 숙소에서 짐 찾고 오사카로',stops:[
+    {id:'r0227am',legs:["JR 사가노선","도보","도보","도보","도보"],city:'kyoto',who:'abc',label:'02.27 토 오전 · 아라시야마',back:1,backNote:'12:15 역으로 돌아가 교토역 → 숙소에서 짐 찾고 오사카로',stops:[
       {p:'k_hotel',n:'숙소',ja:'イビススタイルズ京都ステーション',t:'08:00',d:'체크아웃하고 짐 맡기기 · 교토역에서 JR 사가노선'},
       {p:'k_saga_st',n:'JR 사가아라시야마역',ja:'嵯峨嵐山駅',t:'08:30',d:'교토역에서 약 15분 · 편도 약 ¥240(약 2,000원)'},
       {p:'k_bamboo',n:'대나무숲',ja:'竹林の小径',t:'08:40',d:'이른 아침이라 덜 붐빔 · 사진은 이때'},
       {p:'k_togetsu',n:'도게쓰교',ja:'渡月橋',t:'09:30',d:'가쓰라강 위 나무다리 · 산과 강 풍경'},
       {p:'k_hanana',n:'아라시야마 거리 카페·간식',ja:'嵐山 カフェ',t:'10:30',d:'점심은 오사카에서 14:30이라 가볍게 · 12:15 역으로'}]},
-    {id:'r0227',city:'osaka',who:'abc',label:'02.27 토 오후 · 아메무라·팀랩·도톤보리',back:0,backNote:'22:00 도톤보리에서 숙소까지 걸어서 약 10분',stops:[
+    {id:'r0227',legs:["도보","도보","도보","도보","미도스지선 + 도보","미도스지선 + 도보","도보"],city:'osaka',who:'abc',label:'02.27 토 오후 · 아메무라·팀랩·도톤보리',back:0,backNote:'22:00 도톤보리에서 숙소까지 걸어서 약 10분',stops:[
       {p:'o_hotel',n:'숙소 · 미마루 오사카 난바 스테이션 어넥스',ja:'MIMARU大阪 難波STATION ANNEX',t:'14:00',d:'교토에서 JR + 미도스지선 약 1시간 · 짐만 맡기고 바로 나가기(체크인 15:00) · 위치는 닛폰바시 3초메 대략'},
       {p:'o_unagi',n:'우나기노 나카쇼 (점심)',ja:'うなぎの中庄 心斎橋店',t:'14:30',d:'장어덮밥·히쓰마부시 · 숙소에서 걸어서 약 15분 · 확인된 매장은 히가시신사이바시 1초메 신사이바시점이라 위치는 대략'},
       {p:'o_amemura',n:'아메리카무라',ja:'アメリカ村 三角公園',t:'15:30',d:'스투시·스트리트 패션·빈티지 매장 · 삼각공원 주변'},
@@ -1481,7 +1494,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'o_parco',n:'신사이바시 PARCO',ja:'心斎橋PARCO',t:'17:30',d:'쇼핑 · 치이카와랜드 공식 매장 · 미도스지선 신사이바시역 바로'},
       {p:'o_nagai',n:'팀랩 보태니컬 가든 오사카',ja:'チームラボ ボタニカルガーデン 大阪',t:'19:00',d:'신사이바시에서 미도스지선 한 번에 나가이(약 15분) · 야외라 따뜻하게 · 약 1시간 반'},
       {p:'o_ebisubashi',n:'도톤보리 · 글리코 간판',ja:'戎橋',t:'21:00',d:'나가이에서 미도스지선으로 난바(약 15분) · 야경과 사진 · 간단한 야식(타코야키 쿠쿠루·아카오니)'}]},
-    {id:'r0228',city:'osaka',who:'abc',label:'02.28 일 · 컵누들·오사카성·우메다·스시',back:0,backNote:'21:00 노다한신에서 센니치마에선으로 닛폰바시, 숙소로',stops:[
+    {id:'r0228',legs:["미도스지선","한큐 + 도보","도보","한큐 + 지하철 + 도보","지하철 + 도보","도보","도보 또는 택시","센니치마에선 + 도보"],city:'osaka',who:'abc',label:'02.28 일 · 컵누들·오사카성·우메다·스시',back:0,backNote:'21:00 노다한신에서 센니치마에선으로 닛폰바시, 숙소로',stops:[
       {p:'o_hotel',n:'숙소',ja:'MIMARU大阪 難波STATION ANNEX',t:'08:30',d:'오사카 메트로 1일권(주말 620엔·약 5,100원) · 지하철 난바역에서 미도스지선으로 우메다'},
       {p:'o_hankyu_umeda',n:'한큐 오사카우메다역',ja:'大阪梅田駅 阪急',t:'08:50',d:'다카라즈카선 급행으로 이케다 약 20분 · 편도 약 ¥280(약 2,300원), 1일권 밖'},
       {p:'o_cupnoodle',n:'컵누들 뮤지엄 오사카 이케다',ja:'カップヌードルミュージアム 大阪池田',t:'09:30',d:'09:30 개관 · 입장 무료 · 나만의 컵누들 ¥500(약 4,100원) · 일요일이라 문 열 때 바로'},
@@ -1490,48 +1503,48 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'o_grandfront',n:'그랜드 프론트 오사카',ja:'グランフロント大阪',t:'16:00',d:'다니마치선 히가시우메다에서 걸어서 약 10분 · 쇼핑·카페 · 바로 옆 LUCUA에 치이카와 파크 스토어'},
       {p:'o_skybldg',n:'우메다 스카이빌딩 공중정원',ja:'梅田スカイビル 空中庭園展望台',t:'16:40',d:'그랜드 프론트에서 걸어서 약 10분 · ¥2,000~2,400(약 1.6만~2.0만원) · 해 지기 전 낮 전망'},
       {p:'o_fumiya',n:'스시후미야 (오마카세 저녁)',ja:'鮨文也 野田阪神',t:'18:00',d:'택시 약 10분 또는 걸어서 약 25분 · 20품 1인 ¥11,000(약 9.0만원) · 18:00에 다 같이 시작 · 노다한신역 바로 앞'}]},
-    {id:'r0301',city:'osaka',who:'abc',label:'03.01 월 · USJ',back:0,backNote:'20:00 무렵 같은 길로 숙소',stops:[
+    {id:'r0301',legs:["도보","긴테쓰·한신","JR 유메사키선","도보","JR + 한신·긴테쓰 + 도보"],city:'osaka',who:'abc',label:'03.01 월 · USJ',back:0,backNote:'20:00 무렵 같은 길로 숙소',stops:[
       {p:'o_hotel',n:'숙소',ja:'MIMARU大阪 難波STATION ANNEX',t:'07:40',d:'닛폰바시역 5번 출구까지 걸어서 약 6분'},
       {p:'o_nipponbashi_st',n:'닛폰바시역',ja:'日本橋駅 大阪',t:'07:45',d:'한신 난바선으로 니시쿠조'},
       {p:'o_nishikujo',n:'니시쿠조역',ja:'西九条駅',t:'08:00',d:'JR 유메사키선으로 갈아타기'},
       {p:'o_ucity',n:'유니버설시티역',ja:'ユニバーサルシティ駅',t:'08:15',d:'전철 약 29분 · 편도 약 ¥580(약 4,700원)'},
       {p:'o_usj',n:'유니버설 스튜디오 재팬',ja:'ユニバーサル・スタジオ・ジャパン',t:'08:30~',d:'익스프레스 4 · 닌텐도 월드는 확약권에 적힌 시간에 입장'}]},
-    {id:'r0302c',city:'osaka',who:'c',label:'03.02 화 · 호호 귀국',stops:[
+    {id:'r0302c',legs:["도보","라피트 + 무료 셔틀"],city:'osaka',who:'c',label:'03.02 화 · 호호 귀국',stops:[
       {p:'o_hotel',n:'숙소',ja:'MIMARU大阪 難波STATION ANNEX',t:'09:30',d:'체크아웃 · 난카이 난바역까지 걸어서 약 5분'},
       {p:'o_nankai_namba',n:'난카이 난바역',ja:'なんば駅 南海',t:'10:00',d:'라피트 약 34~39분 · 약 ¥1,490(약 1.2만원)'},
       {p:'o_kix',n:'간사이공항',ja:'関西国際空港',t:'11:00',d:'역에서 무료 셔틀버스로 2터미널(7~9분) · 13:05 7C1316'}]},
-    {id:'r0302',city:'kobe',who:'ab',label:'03.02 화 · 기타노·하버랜드',stops:[
+    {id:'r0302',legs:["도보","도보 + JR + 도보","도보","도보"],city:'kobe',who:'ab',label:'03.02 화 · 기타노·하버랜드',stops:[
       {p:'b_sannomiya',n:'고베산노미야역',ja:'神戸三宮駅',t:'12:00',d:'닛폰바시·오사카난바에서 한신 난바선 직통 약 45분~1시간, 약 ¥710(약 5,800원)부터 · 점심 · 숙소는 산노미야 근처(미정)'},
       {p:'b_kazamidori',n:'기타노 이진칸 · 풍향계의 집',ja:'風見鶏の館',t:'13:00',d:'언덕 위 서양식 옛집 거리 · 천천히 걷기'},
       {p:'b_anpanman',n:'고베 호빵맨 어린이 박물관 & 몰',ja:'神戸アンパンマンこどもミュージアム&モール',t:'16:00',d:'산노미야에서 JR로 고베역 약 5분 + 걸어서 약 8분 · 몰 무료, 뮤지엄 ¥2,000~2,500(약 1.6만~2.0만원) · 3월은 17:00까지 입장'},
       {p:'b_meriken',n:'메리켄파크 · 하버랜드 야경',ja:'メリケンパーク',t:'17:30',d:'포트타워와 바다 야경'},
       {p:'b_dinner',n:'고베규 저녁 (산노미야)',ja:'三宮 神戸牛',t:'19:00',d:'산노미야 주변 고베규 가게 · 위치는 대략'}]},
-    {id:'r0304',city:'hiroshima',who:'ab',label:'03.04 목 · 평화기념공원',stops:[
+    {id:'r0304',legs:["노면전차 + 도보","도보"],city:'hiroshima',who:'ab',label:'03.04 목 · 평화기념공원',stops:[
       {p:'h_station',n:'히로시마역',ja:'広島駅',t:'13:00',d:'신고베에서 신칸센 약 1시간 10분 · 점심 · 숙소는 역 근처(미정)'},
       {p:'h_museum',n:'평화기념자료관',ja:'広島平和記念資料館',t:'15:00',d:'평화기념공원 안 · 역에서 노면전차로 약 15분'},
       {p:'h_dome',n:'원폭 돔',ja:'原爆ドーム',t:'16:30',d:'공원 북쪽 강 건너 · 저녁은 시내에서 오코노미야키'}]},
-    {id:'r0305',city:'hiroshima',who:'ab',label:'03.05 금 · 미야지마',back:1,backNote:'17:30 노을 보고 페리로 복귀',stops:[
+    {id:'r0305',legs:["JR 산요선","페리 + 도보","도보","도보 + 페리"],city:'hiroshima',who:'ab',label:'03.05 금 · 미야지마',back:1,backNote:'17:30 노을 보고 페리로 복귀',stops:[
       {p:'h_station',n:'히로시마역',ja:'広島駅',t:'09:30',d:'JR 산요선으로 미야지마구치 약 30분'},
       {p:'h_miyajimaguchi',n:'미야지마구치 · 페리',ja:'宮島口駅',t:'10:00',d:'페리 약 10분'},
       {p:'h_itsukushima',n:'이쓰쿠시마 신사',ja:'嚴島神社',t:'10:30',d:'바다 위 주홍 도리이'},
       {p:'h_momijidani',n:'미센 로프웨이 모미지다니역',ja:'宮島ロープウエー 紅葉谷駅',t:'14:00',d:'내린 뒤 정상까지 오르막 약 30분 · 컨디션 보고'}]},
-    {id:'r0307',city:'matsuyama',who:'ab',label:'03.07 일 · 페리로 마쓰야마',stops:[
+    {id:'r0307',legs:["쾌속선","연락버스 + 전철"],city:'matsuyama',who:'ab',label:'03.07 일 · 페리로 마쓰야마',stops:[
       {p:'h_port',n:'히로시마항',ja:'広島港',t:'11:00',d:'쾌속선 약 1시간 10분'},
       {p:'m_port',n:'마쓰야마관광항',ja:'松山観光港',t:'12:10',d:'버스·전차로 도고온천 쪽으로'},
       {p:'m_dogo',n:'도고온천 본관',ja:'道後温泉本館',t:'15:00',d:'15:00 숙소 체크인(도고온천 근처, 미정) · 18:00 본관 입욕과 저녁'}]},
-    {id:'r0308',city:'matsuyama',who:'ab',label:'03.08 월 · 마쓰야마성·오카이도',stops:[
+    {id:'r0308',legs:["시내전차 + 도보","로프웨이 또는 리프트 + 도보","로프웨이 또는 리프트 + 도보"],city:'matsuyama',who:'ab',label:'03.08 월 · 마쓰야마성·오카이도',stops:[
       {p:'m_dogo',n:'도고온천 (숙소 근처)',ja:'道後温泉',t:'09:30',d:'이요테쓰 전차로 오카이도 쪽으로'},
       {p:'m_ropeway',n:'마쓰야마성 로프웨이',ja:'松山城ロープウェイ',t:'10:00',d:'산 위 성까지 로프웨이·리프트'},
       {p:'m_castle',n:'마쓰야마성',ja:'松山城',t:'10:30',d:'천수각에서 시내와 바다 전망'},
       {p:'m_okaido',n:'오카이도 상점가',ja:'大街道',t:'15:00',d:'지붕 있는 상점가 · 점심·간식'}]},
-    {id:'r0309',city:'matsuyama',who:'ab',label:'03.09 화 · 우치코·시모나다',back:0,backNote:'노을 뒤 마쓰야마로 돌아오기',stops:[
+    {id:'r0309',legs:["시내전차 + JR","JR 환승","JR + 시내전차"],city:'matsuyama',who:'ab',label:'03.09 화 · 우치코·시모나다',back:0,backNote:'노을 뒤 마쓰야마로 돌아오기',stops:[
       {p:'m_dogo',n:'도고온천 (숙소 근처)',ja:'道後温泉',t:'10:00',d:'우치코 당일치기는 선택, 쉬어도 됨'},
       {p:'m_uchiko',n:'우치코 (선택)',ja:'内子座',t:'낮',d:'옛 거리와 가부키 극장 · JR로 약 25분'},
       {p:'m_shimonada',n:'시모나다역 노을',ja:'下灘駅',t:'17:30',d:'바다 바로 앞 무인역 · 바람이 차니 겉옷'}]},
-    {id:'r0310',city:'matsuyama',who:'ab',label:'03.10 수 · 귀국',stops:[
+    {id:'r0310',legs:["공항 리무진버스"],city:'matsuyama',who:'ab',label:'03.10 수 · 귀국',stops:[
       {p:'m_dogo',n:'도고온천 (숙소 근처)',ja:'道後温泉',t:'오전',d:'체크아웃'},
       {p:'m_airport',n:'마쓰야마 공항',ja:'松山空港',t:'13:40',d:'늦어도 이때까지 도착 · 15:40 7C1704'}]},
-    {id:'v1',city:'video',who:'abc',label:'Day 1 · 난바·도톤보리·신사이바시',stops:[
+    {id:'v1',legs:["도보","도보","도보","도보","도보","도보","도보","도보"],city:'video',who:'abc',label:'Day 1 · 난바·도톤보리·신사이바시',stops:[
       {p:'o_ebisubashi',n:'에비스바시 · 글리코 간판',ja:'道頓堀 グリコサイン',yt:390,t:'영상 6:30',d:'도톤보리 인증샷 · 돈키호테 관람차는 주유패스면 무료 · 리버크루즈 · 우리 02.27 밤'},
       {p:'v_tsutaya_ebisu',n:'스타벅스 츠타야 에비스바시',ja:'スターバックス TSUTAYA 戎橋',yt:427,t:'영상 7:07',d:'에비스바시 남쪽 · 쇼핑 전에 쉬어 가기'},
       {p:'v_daimaru_sb',n:'신사이바시스지 · 다이마루',ja:'大丸心斎橋店',yt:466,t:'영상 7:46',d:'상점가 쇼핑 · 다이마루 9층 포켓몬센터·점프샵 · 우리 02.27'},
@@ -1541,7 +1554,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'v_hozenji',n:'호젠지 요코초',ja:'法善寺横丁',yt:878,t:'영상 14:38',d:'도톤보리 바로 남쪽 · 밤이나 비 오는 날 가장 운치 있는 골목'},
       {p:'v_kuromon',n:'구로몬 시장',ja:'黒門市場',yt:975,t:'영상 16:15',d:'구경은 해 볼 만하지만 요즘 많이 비싸짐'},
       {p:'v_denden',n:'덴덴타운',ja:'でんでんタウン',yt:1011,t:'영상 16:51',d:'피규어·애니·레트로 게임 · 구로몬 시장과 이어짐 · 우리 숙소 바로 옆'}]},
-    {id:'v2',city:'video',who:'abc',label:'Day 2 · 오사카성 → 우메다',stops:[
+    {id:'v2',legs:["도보","도보","도보","도보","도보","도보","도보","도보"],city:'video',who:'abc',label:'Day 2 · 오사카성 → 우메다',stops:[
       {p:'v_rekihaku',n:'오사카 역사박물관',ja:'大阪歴史博物館',yt:1062,t:'영상 17:42',d:'다니마치욘초메역에서 가는 길 · 10층에서 오사카성 전망'},
       {p:'v_castle',n:'오사카성 천수각',ja:'大阪城天守閣',yt:1107,t:'영상 18:27',d:'안은 다소 심심, 전망대 경치 · 미라이자 옥상 테라스 · 우리 02.28'},
       {p:'v_gozabune',n:'고자부네 놀잇배',ja:'大阪城 御座船乗り場',yt:1126,t:'영상 18:46',d:'고쿠라쿠바시 건너 선착장 · 해자를 약 20분 유람'},
@@ -1551,7 +1564,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'v_nakazaki',n:'나카자키초',ja:'中崎町',yt:1239,t:'영상 20:39',d:'100년 된 목조주택 골목 · 카페·소품·빈티지'},
       {p:'v_hepfive',n:'HEP FIVE 관람차 · 우메다',ja:'HEP FIVE',yt:1289,t:'영상 21:29',d:'야경 정석 코스(관람차·공중정원) · 다이마루·한신·한큐 백화점'},
       {p:'v_lucua',n:'루쿠아 · 9층 스타벅스 츠타야',ja:'ルクア大阪',yt:1323,t:'영상 22:03',d:'쇼핑 마무리하고 쉬기 · 치이카와 파크 스토어도 루쿠아 · 우리 02.28'}]},
-    {id:'v2n',city:'video',who:'abc',label:'Day 2 · 2026 새 코스 (나카노시마 → 후쿠시마)',stops:[
+    {id:'v2n',legs:["도보","도보","도보","도보","도보","도보","도보","도보"],city:'video',who:'abc',label:'Day 2 · 2026 새 코스 (나카노시마 → 후쿠시마)',stops:[
       {p:'v_nakanoshima',n:'나카노시마 공원',ja:'中之島公園',yt:1345,t:'영상 22:25',d:'강으로 둘러싸인 도심 공원 · 봄 벚꽃, 장미'},
       {p:'v_toyotoji',n:'동양도자미술관',ja:'大阪市立東洋陶磁美術館',yt:1371,t:'영상 22:51',d:'한중일 도자기'},
       {p:'v_kokaido',n:'오사카시 중앙공회당',ja:'大阪市中央公会堂',yt:1383,t:'영상 23:03',d:'100년 넘은 붉은 벽돌 건물'},
@@ -1561,13 +1574,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'v_innogate',n:'이노게이트 오사카 · 9층 스타벅스',ja:'イノゲート大阪',yt:1504,t:'영상 25:04',d:'통유리로 내려다보는 우메다'},
       {p:'v_umekita',n:'우메키타 공원 · 그랑그린 오사카',ja:'うめきた公園',yt:1540,t:'영상 25:40',d:'역과 이어진 큰 잔디 공원 · 새 쇼핑센터'},
       {p:'v_fukushima',n:'후쿠시마 쇼텐도리',ja:'福島 聖天通商店街',yt:1592,t:'영상 26:32',d:'현지인 맛집 골목 · 라멘·스시·이자카야'}]},
-    {id:'v3',city:'video',who:'abc',label:'Day 3 · 덴노지 → 신세카이',stops:[
+    {id:'v3',legs:["도보","도보","도보","도보"],city:'video',who:'abc',label:'Day 3 · 덴노지 → 신세카이',stops:[
       {p:'v_harukas',n:'아베노 하루카스 · 전망대',ja:'あべのハルカス',yt:1631,t:'영상 27:11',d:'일본 최대급 백화점 · 최상층 전망대'},
       {p:'v_qsmall',n:'아베노 큐즈몰',ja:'あべのキューズモール',yt:1646,t:'영상 27:26',d:'유니클로·GU·캐릭터샵·마트'},
       {p:'v_tennoji_park',n:'덴노지 공원',ja:'天王寺公園',yt:1653,t:'영상 27:33',d:'잔디 공원 · 시립미술관·동물원'},
       {p:'v_megadonki',n:'메가 돈키호테 신세카이점',ja:'MEGAドン・キホーテ 新世界店',yt:1684,t:'영상 28:04',d:'정문 계단으로 바로 2층 · 도톤보리점보다 여유'},
       {p:'v_tsutenkaku',n:'신세카이 · 츠텐카쿠',ja:'通天閣',yt:1725,t:'영상 28:45',d:'쿠시카츠 본고장 · 밤 네온이 예쁨'}]},
-    {id:'v5',city:'video',who:'abc',label:'Day 5 · 교토',stops:[
+    {id:'v5',legs:["도보","도보","도보 + 한큐","도보","도보","도보","도보","전철 + 도보","도보","도보"],city:'video',who:'abc',label:'Day 5 · 교토',stops:[
       {p:'v_kiyomizugojo',n:'기요미즈고조역',ja:'清水五条駅',yt:1924,t:'영상 32:04',d:'신사이바시 → 요도야바시 → 게이한선, 약 ¥680(약 5,600원) · 버스 대신 걷기'},
       {p:'v_kiyomizu',n:'기요미즈데라',ja:'清水寺',yt:1948,t:'영상 32:28',d:'절벽 위 나무 무대 · 우리 02.26'},
       {p:'v_sannen',n:'산넨자카·니넨자카',ja:'産寧坂',yt:1977,t:'영상 32:57',d:'돌길 전통 거리 · 우리 02.26'},
@@ -1579,7 +1592,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'v_nishiki',n:'니시키 시장',ja:'錦市場',yt:2144,t:'영상 35:44',d:'먹거리 시장 · 좁고 붐비며 관광객용으로 바뀌는 중 · 우리 02.26'},
       {p:'v_pontocho',n:'폰토초 · 기야마치',ja:'先斗町',yt:2252,t:'영상 37:32',d:'밤이 가장 아름다운 골목 · 가모강 산책'},
       {p:'v_hanamikoji',n:'하나미코지 · 시라카와',ja:'花見小路通',yt:2312,t:'영상 38:32',d:'기온 옛 거리 · 운 좋으면 마이코'}]},
-    {id:'v6',city:'video',who:'abc',label:'Day 6 · 고베',stops:[
+    {id:'v6',legs:["도보","도보","도보","도보","도보","도보","도보","도보"],city:'video',who:'abc',label:'Day 6 · 고베',stops:[
       {p:'v_sannomiya',n:'산노미야역',ja:'三宮駅',yt:2376,t:'영상 39:36',d:'북쪽 언덕길 약 400m로 기타노'},
       {p:'v_uroko',n:'우로코의 집 · 기타노 이진칸',ja:'うろこの家',yt:2444,t:'영상 40:44',d:'영국관·프랑스관·야마테 8번관 등 서양관 거리 · 우리 03.02'},
       {p:'v_kazamidori',n:'풍향계의 집 · 기타노초 광장',ja:'風見鶏の館',yt:2496,t:'영상 41:36',d:'붉은 벽돌 상징 · 모에기의 집'},
@@ -1589,7 +1602,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'v_meriken',n:'메리켄파크 · 포트타워',ja:'神戸ポートタワー',yt:2636,t:'영상 43:56',d:'바다 공원 · 전망대 · 우리 03.02 야경'},
       {p:'v_mosaic',n:'하버랜드 모자이크',ja:'神戸ハーバーランド umie MOSAIC',yt:2657,t:'영상 44:17',d:'바닷가 쇼핑몰·관람차 · 바로 뒤가 호빵맨 박물관 · 우리 03.02'},
       {p:'v_renga',n:'고베 벽돌창고 · 우미에',ja:'神戸煉瓦倉庫',yt:2682,t:'영상 44:42',d:'옛 창고 레스토랑 · 고베역으로'}]},
-    {id:'v7',city:'video',who:'abc',label:'Day 7 · 나라',stops:[
+    {id:'v7',legs:["도보","도보","도보","도보","도보","도보"],city:'video',who:'abc',label:'Day 7 · 나라',stops:[
       {p:'v_kintetsunara',n:'긴테쓰나라역',ja:'近鉄奈良駅',yt:2799,t:'영상 46:39',d:'오사카에서 1시간 남짓'},
       {p:'v_sarusawa',n:'사루사와이케',ja:'猿沢池',yt:2807,t:'영상 46:47',d:'749년 인공 연못'},
       {p:'v_kofukuji',n:'고후쿠지',ja:'興福寺',yt:2811,t:'영상 46:51',d:'아수라상'},
@@ -1597,7 +1610,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       {p:'v_narapark',n:'나라공원 사슴',ja:'奈良公園',yt:2825,t:'영상 47:05',d:'사슴 천국'},
       {p:'v_todaiji',n:'도다이지',ja:'東大寺',yt:2833,t:'영상 47:13',d:'세계 최대급 목조 건물'},
       {p:'v_wakakusa',n:'와카쿠사산',ja:'若草山',yt:2867,t:'영상 47:47',d:'완만한 능선에서 마무리'}]},
-    {id:'v7h',city:'video',who:'abc',label:'Day 7 · 히메지',stops:[
+    {id:'v7h',legs:["도보 또는 버스","도보","도보","도보"],city:'video',who:'abc',label:'Day 7 · 히메지',stops:[
       {p:'v_himeji_st',n:'히메지역',ja:'姫路駅',yt:2895,t:'영상 48:15',d:'오사카에서 전철 약 1시간 20분 · 성까지 걸어서 15분, 버스 5분'},
       {p:'v_himeji',n:'히메지성',ja:'姫路城',yt:2921,t:'영상 48:41',d:'2026.3.1부터 성인 ¥2,500(약 2.0만원), 18세 이하 무료 · 우리 03.03 선택'},
       {p:'v_nishinomaru',n:'니시노마루 정원 사진 명소',ja:'姫路城 西の丸',yt:2938,t:'영상 48:58',d:'성 전체가 담기는 사진 자리'},
@@ -1623,6 +1636,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     return '<section class="rmap-wrap" id="rmap-wrap" data-city="'+city+'"><div class="rmap-head"><h4>'+(city==='video'?'영상 속 동선':'동선 지도')+'</h4>'+
       '<div class="rdays" role="group" aria-label="날짜 고르기">'+rs.map(function(r){
         return '<button type="button" class="rday" data-route="'+r.id+'" aria-pressed="'+(r.id===routeSel[city])+'">'+esc(r.label)+'</button>'; }).join('')+'</div></div>'+
+      '<div class="leg-key"><span class="ride">대중교통·로프웨이</span><span class="walk">도보</span><small>추천 이동수단 기준 · 선은 방문 순서이며 실제 경로는 구간별 길찾기에서 확인하세요.</small></div>'+
       '<div class="rmap-body"><div class="rmap" id="rmap"></div><ol class="rstops" id="rstops"></ol></div>'+
       '<div class="rmap-foot" id="rmap-foot"></div></section>';
   }
@@ -1648,10 +1662,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var pb=wrap.querySelector('.rday[aria-pressed="true"]'), rd=wrap.querySelector('.rdays');
     if(pb && rd && rd.scrollWidth>rd.clientWidth){ rd.scrollLeft+=pb.getBoundingClientRect().left-rd.getBoundingClientRect().left-8; }
     var lab=stopLabels(r);
+    var legs=r.legs.map(function(label,i){
+      var end=i+1<r.stops.length?i+1:r.back;
+      var walk=label==='도보'||label.indexOf('도보 또는')===0;
+      var from=P[r.stops[i].p], to=P[r.stops[end].p];
+      var hint=lab[i]+' → '+lab[end]+' · '+label;
+      var chip='<span class="leg-chip '+(walk?'walk':'ride')+'">'+esc(hint)+'</span>';
+      var url='https://www.google.com/maps/dir/?api=1&origin='+from.join(',')+'&destination='+to.join(',')+'&travelmode='+(walk?'walking':'transit');
+      return {points:[from,to],walk:walk,chip:chip,html:'<div class="leg-tools">'+chip+'<a target="_blank" rel="noopener" aria-label="'+esc(hint)+' 길찾기" href="'+esc(url)+'">길찾기 ↗</a></div>'};
+    });
     $('rstops').innerHTML=r.stops.map(function(s,i){
-      return '<li data-i="'+i+'"><span class="no">'+lab[i]+'</span><div><b>'+esc(s.n)+'</b><span class="tm2">'+esc(s.t||'')+'</span>'+
+      return '<li data-i="'+i+'"><span class="no">'+lab[i]+'</span><div>'+(i?legs[i-1].html:'')+'<b>'+esc(s.n)+'</b><span class="tm2">'+esc(s.t||'')+'</span>'+
         '<p>'+esc(s.d)+'</p><a href="'+esc(gUrl(s))+'" target="_blank" rel="noopener">구글 지도</a>'+(s.yt!=null?'<a class="yt" href="'+VID+s.yt+'" target="_blank" rel="noopener">▶ 이 장면 보기</a>':'')+'</div></li>';
-    }).join('')+(r.backNote?'<li class="back"><span class="no">↩</span><div><p>'+esc(r.backNote)+'</p></div></li>':'');
+    }).join('')+(r.backNote?'<li class="back"><span class="no">↩</span><div>'+(r.back!=null?legs[legs.length-1].html:'')+'<p>'+esc(r.backNote)+'</p></div></li>':'');
     $('rmap-foot').innerHTML='<span>번호에 마우스를 올리거나 누르면 이름과 특징이 보입니다</span><a href="'+esc(dirUrl(r))+'" target="_blank" rel="noopener">구글 지도로 전체 길 보기</a><span class="rnote" id="rnote" hidden>이 화면(클로드 아티팩트)에서는 실시간 지도를 불러올 수 없어 미리 캡처한 지도 그림을 깔았습니다 · 크게 확대하면 흐려질 수 있어요 · <a href="'+SHARE+'#'+city+'" target="_blank" rel="noopener">공유 링크</a>에서는 실시간 지도로 보입니다</span>';
     $('rstops').querySelectorAll('li[data-i]').forEach(function(li){
       var i=+li.getAttribute('data-i');
@@ -1660,7 +1683,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       li.addEventListener('click',function(e){ if(e.target.tagName==='A') return; setActive(i,true,true); });
     });
     if(!window.L){ $('rmap').innerHTML='<p class="rmap-off">지도를 불러오지 못했습니다. 아래 순서와 구글 지도 링크를 보세요.</p>'; return; }
-    var c=getComputedStyle(wrap).getPropertyValue('--c').trim()||'#1E5BD8';
+
     rmap=L.map('rmap',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
     var tok=++rtok;
     var noTile=function(){
@@ -1695,15 +1718,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     tl.on('tileload',function(){ var v=document.querySelector('#rmap .rmap-veil'); if(v) v.remove(); var n=$('rnote'); if(n) n.hidden=true; });
     tl.addTo(rmap); setTimeout(noTile,4000);
     var all=r.stops.map(function(s){ return P[s.p]; });
-    var pts=r.stops.filter(function(s){ return !s.alt; }).map(function(s){ return P[s.p]; });
-    L.polyline(pts,{color:c,weight:4,opacity:.85}).addTo(rmap);
-    r.stops.forEach(function(s,j){ if(!s.alt) return;
-      var seg=[]; if(j>=2) seg.push(P[r.stops[j-2].p]); seg.push(P[s.p]); if(r.stops[j+1]) seg.push(P[r.stops[j+1].p]);
-      L.polyline(seg,{color:c,weight:3,opacity:.7,dashArray:'2 7'}).addTo(rmap); });
-    if(r.back!=null) L.polyline([pts[pts.length-1],P[r.stops[r.back].p]],{color:c,weight:3,opacity:.55,dashArray:'6 8'}).addTo(rmap);
+    legs.forEach(function(leg,i){
+      var style={color:leg.walk?'#00835c':'#1d5ee0',weight:4,opacity:.95,interactive:false};
+      if(leg.walk) style.dashArray='5 7';
+      if(i===r.stops.length-1) style.weight=3;
+      L.polyline(leg.points,{color:'#fff',weight:style.weight+3,opacity:.85,interactive:false}).addTo(rmap);
+      L.polyline(leg.points,style).addTo(rmap);
+    });
     r.stops.forEach(function(s,i){
       var m=L.marker(P[s.p],{icon:L.divIcon({className:'rpin',html:lab[i],iconSize:[28,28],iconAnchor:[14,14]}),keyboard:false});
-      m.bindTooltip('<b>'+lab[i]+'. '+esc(s.n)+'</b>'+(s.t?'<span class="tt">'+esc(s.t)+'</span>':'')+'<span>'+esc(s.d)+'</span>',{direction:'top',offset:[0,-14],className:'rtip',opacity:1});
+      m.bindTooltip((i?legs[i-1].chip:'')+'<b>'+lab[i]+'. '+esc(s.n)+'</b>'+(s.t?'<span class="tt">'+esc(s.t)+'</span>':'')+'<span>'+esc(s.d)+'</span>',{direction:'top',offset:[0,-14],className:'rtip',opacity:1});
       m.on('mouseover',function(){ setActive(i,false); });
       m.on('mouseout',function(){ setActive(-1,false); });
       m.on('click',function(){ setActive(i,true,true); });
