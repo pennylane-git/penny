@@ -498,7 +498,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wk-axis,.wk-day{height:var(--wk-height);position:relative}
 .wk-axis{position:sticky;left:0;z-index:2;background:white;font:11px/20px var(--font-num);text-align:center;color:var(--ink-2)}
 .wk-axis div{height:60px}.wk-axis{overflow:hidden}
-.wk-day{display:flex;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 30px,#eff2f7 30px 31px,transparent 31px 60px)}
+.wk-axis .wk-early{height:var(--early-height);line-height:var(--early-height);background:var(--soft);font:600 11px/var(--early-height) var(--font-ko)}
+.wk-day{display:flex;background:linear-gradient(var(--soft),var(--soft)) top/100% var(--early-height) no-repeat,repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 30px,#eff2f7 30px 31px,transparent 31px 60px) 0 var(--early-height)}
 .wk-lane{flex:1;min-width:0;position:relative}
 .wk-lane+.wk-lane{border-left:1px dashed var(--line)}
 .wk-person{position:absolute;top:6px;width:100%;font-size:10px;text-align:center;color:var(--ink-2)}
@@ -1844,7 +1845,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function minutes(t){ return /^\d\d:\d\d$/.test(t)?Number(t.slice(0,2))*60+Number(t.slice(3)):null; }
   function weekDays(){ return DAYS.slice(week*7,week*7+7); }
   function md(d){return d.d.split('-').map(Number).join('.');}
-  // One pixel per minute. Measure only lanes visible for the selected travelers.
+  // Group early departures in a compact row above the 08:00 grid.
+  var morning=8*60, earlyHeight=48;
+  function wkPosition(m){return m<morning ? morning-earlyHeight : m;}
   var wkStart, wkEnd;
   function wkLane(day,key){
     var items=day.split?day.lanes[key]:day.items;
@@ -1866,9 +1869,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       var detail=it[1]+items.slice(i+1,j).map(function(x){return '\n\n'+x.filter(function(_,n){return n<2;}).filter(Boolean).join(' · ');}).join('');
       var b=document.createElement('button');
       // Give short transfers one readable line and leave room before the next card.
-      var top=Math.max(start,bottom);
-      bottom=Math.max(top+20,start+duration);
-      wkStart=Math.min(wkStart,start);
+      var top=Math.max(wkPosition(start),bottom);
+      bottom=Math.max(top+20,start+duration<=morning?morning:start+duration);
+      wkStart=Math.min(wkStart,Math.floor(start/60)*60);
       wkEnd=Math.max(wkEnd,bottom);
       b.type='button'; b.className='wk-event'+(optional?' optional':'')+(bottom-top<44?' short':'');
       b.style.cssText='--tone:'+tones[type]+';top:calc('+top+'px - var(--wk-origin));height:'+(bottom-top-2)+'px';
@@ -1889,7 +1892,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var now=new Date(Date.now()+32400000), line=grid.querySelector('.wk-now');
     if(line) line.remove();
     var col=$('wk-'+now.toISOString().slice(5,10)), m=now.getUTCHours()*60+now.getUTCMinutes();
-    if(col && m>=wkStart && m<wkEnd) col.insertAdjacentHTML('beforeend','<div class="wk-now" style="top:'+(m-wkStart)+'px"></div>');
+    if(col && m>=wkStart && m<wkEnd) col.insertAdjacentHTML('beforeend','<div class="wk-now" style="top:'+(wkStart<morning?(m<morning?earlyHeight*(m-wkStart)/(morning-wkStart):earlyHeight+m-morning):m-wkStart)+'px"></div>');
   }
   function renderWeek(){
     var available=DAYS.some(function(d){return sees(d.who,view)&&iso(d)===today;});
@@ -1907,15 +1910,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       return col;
     });
     if(!wkEnd){ grid.textContent='시간이 정해진 일정이 없습니다.'; return; }
-    wkStart=Math.floor(wkStart/60)*60;
+    var early=wkStart<morning;
+    var firstHour=early?morning:wkStart;
+    var origin=early?morning-earlyHeight:firstHour;
+    grid.style.setProperty('--early-height',(firstHour-origin)+'px');
     wkEnd=Math.ceil(wkEnd/30)*30;
-    grid.style.setProperty('--wk-origin',wkStart+'px');
-    grid.style.setProperty('--wk-height',(wkEnd-wkStart)+'px');
+    grid.style.setProperty('--wk-origin',origin+'px');
+    grid.style.setProperty('--wk-height',(wkEnd-origin)+'px');
     grid.style.gridTemplateColumns='52px '+days.map(function(d){return d.split&&view==='all'?'minmax(188px,1.5fr)':'minmax(121px,1fr)';}).join(' ');
     grid.innerHTML='<div class="wk-head">시간</div>'+days.map(function(d){
       var city=cityOf(d,view);
       return '<a class="wk-head'+(iso(d)===today?' current':'')+'" style="--city:var(--'+city+')" href="#'+idOf(d.d)+'">'+md(d)+' '+d.w+'<small>'+(d.split&&view==='all'?'<span class="wk-split"><span>강슛돌·이힝구</span><span>호호 귀국</span></span>':CITY[city].ko)+'</small></a>';
-    }).join('')+'<div class="wk-axis">'+Array.from({length:Math.ceil((wkEnd-wkStart)/60)},function(_,i){return '<div>'+String(i+wkStart/60).padStart(2,'0')+':00</div>';}).join('')+'</div>';
+    }).join('')+'<div class="wk-axis">'+(early?'<div class="wk-early">08시 전</div>':'')+Array.from({length:Math.ceil((wkEnd-firstHour)/60)},function(_,i){return '<div>'+String(i+firstHour/60).padStart(2,'0')+':00</div>';}).join('')+'</div>';
     columns.forEach(function(col){grid.appendChild(col);});
     updateClock();
   }
